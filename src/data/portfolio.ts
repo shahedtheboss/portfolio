@@ -229,7 +229,7 @@ export type Project = {
   tech: string[];
   image:
     | "robot" | "vision" | "automation" | "ml" | "web" | "rfid" | "chat" | "restaurant" | "oled"
-    | "frozenlake" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
+    | "frozenlake" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
     | "powerStationVisit" | "transcomVisit";
   link?: string;
 };
@@ -311,7 +311,7 @@ export const projects: Project[] = [
       "Next: reinforcement learning for vision-guided pick-and-place",
     ],
     tech: ["ROS 2", "Gazebo", "ros2_control", "Python"],
-    image: "robot",
+    image: "roboticArm",
   },
   {
     title: "Self-Healing ML Platform with Drift-Triggered Retraining",
@@ -345,7 +345,7 @@ export const projects: Project[] = [
       "My role: frontend, web backend and mobile app",
     ],
     tech: ["Python", "FastAPI", "React", "LLM Agents", "GitOps", "SLO/SLI"],
-    image: "mlops",
+    image: "chabagan",
   },
   {
     title: "AI-Assisted Industrial Bottle Inspection & Rejection",
@@ -494,7 +494,8 @@ export const projects: Project[] = [
       "Paper-style math typesetting, with each formula read out in plain language and as Python",
     ],
     tech: ["HTML", "CSS", "JavaScript", "Math typesetting"],
-    image: "web",
+    image: "rainbowExplainer",
+    link: "https://github.com/shahedtheboss/rainbow-dqn-research-visualization",
   },
   {
     title: "Next Restaurant App",

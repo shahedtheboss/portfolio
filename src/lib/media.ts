@@ -5,6 +5,9 @@ import projectRobotAsset from "@/assets/project-robot.png.asset.json";
 import projectVision from "@/assets/project-vision.jpg";
 import projectAutomation from "@/assets/project-automation.jpg";
 import projectMl from "@/assets/project-ml.jpg";
+import projectRoboticArm from "@/assets/project-robotic-arm.jpg";
+import projectChabagan from "@/assets/project-chabagan.jpg";
+import projectRainbowExplainer from "@/assets/project-rainbow-explainer.jpg";
 import projectWeb from "@/assets/project-web.jpg";
 import projectRfidAsset from "@/assets/project-rfid.png.asset.json";
 import projectChat from "@/assets/project-chat.jpg";
@@ -42,6 +45,9 @@ export const projectImages: Record<Project["image"], string | readonly [string, 
   restaurant: projectRestaurantAsset.url,
   oled: projectOledAsset.url,
   frozenlake: projectFrozenlakeAsset.url,
+  roboticArm: projectRoboticArm,
+  chabagan: projectChabagan,
+  rainbowExplainer: projectRainbowExplainer,
   mlops: projectMlopsAsset.url,
   secom: projectSecomAsset.url,
   digits: projectDigitsAsset.url,

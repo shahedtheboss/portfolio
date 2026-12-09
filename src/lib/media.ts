@@ -57,6 +57,13 @@ export const certificationMedia: Record<
   Certification["key"],
   { thumb: string; full: string; width: number; height: number; isPdf?: boolean }
 > = {
+  // Placeholder until the real certificate is added (replace the file in public/certificates/).
+  aiBuildersHackathon: {
+    thumb: "/certificates/ai-builders-hackathon-2026.svg",
+    full: "/certificates/ai-builders-hackathon-2026.svg",
+    width: 1200,
+    height: 900,
+  },
   mlContest: { thumb: certMlContest.url, full: certMlContest.url, width: 1280, height: 960 },
   industrialAutomation: {
     thumb: certIndustrialAutomation.url,

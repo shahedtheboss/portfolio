@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <!-- PLACEHOLDER: replace this file with the real certificate (keep the same path, or update certificationMedia.aiBuildersHackathon). -->
+  <rect width="1200" height="900" fill="#0f1115"/>
+  <rect x="40" y="40" width="1120" height="820" fill="none" stroke="#3a3f4b" stroke-width="4" stroke-dasharray="18 12"/>
+  <text x="600" y="430" fill="#8b93a7" font-family="sans-serif" font-size="44" text-anchor="middle">AI Builders Hackathon 2026</text>
+  <text x="600" y="500" fill="#5c6375" font-family="sans-serif" font-size="30" text-anchor="middle">Certificate coming soon</text>
+</svg>

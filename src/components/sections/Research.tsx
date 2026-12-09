@@ -70,7 +70,7 @@ export function Research() {
                 <h3 className="mt-5 font-display text-2xl font-semibold leading-tight md:text-4xl text-foreground">
                   {work.title}
                 </h3>
-                <p className="mt-4 font-mono text-sm text-muted-foreground">Submitted to {work.venue}</p>
+                <p className="mt-4 font-mono text-sm text-muted-foreground">{work.venueLabel}</p>
               </div>
               <div>
                 <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{work.summary}</p>

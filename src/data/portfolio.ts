@@ -103,6 +103,7 @@ export const researchWork = [
       "Pre-registered Multi-Seed Comparison of DQN Family and Guided Rainbow Agents for Simulated Mobile Robot Navigation",
     status: "Paper under review",
     venue: "Robotica",
+    venueLabel: "Submitted to Robotica",
     summary:
       "Under one identical setup, how do DQN, Double DQN, Dueling Double DQN and Rainbow DQN differ in learning speed, success, safety and generalisation for mapless LiDAR navigation of a TurtleBot3, and how much does a decaying scripted guide help? 125 pre-registered runs across five Gazebo worlds.",
     tags: ["Deep RL", "ROS 2", "Gazebo", "TurtleBot3", "Pre-registration", "Reproducibility"],
@@ -110,6 +111,17 @@ export const researchWork = [
       { label: "Code", href: "https://github.com/shahedtheboss/turtle-bot-research" },
       { label: "Data (Zenodo)", href: "https://doi.org/10.5281/zenodo.24313470" },
     ],
+  },
+  {
+    title:
+      "When Language Knows Better: Deterministic Linguistic Guards over a Probabilistic Multimodal Ensemble for Bengali Disaster Classification",
+    status: "Accepted",
+    venue: "IEEE CS CUET ML Contest 2.0",
+    venueLabel: "Accepted · IEEE CS CUET ML Contest 2.0 · 1st place, public and private leaderboards",
+    summary:
+      "Eight-class multimodal disaster classification on Bengali caption–image posts (BanglaCalamityMMD). Cross-attention fusion of MuRIL text and EVA-02 vision features, a three-layer meta-learner, macro-F1 calibration and confidence-gated Bengali linguistic rules reach 0.9957 macro-F1, all on free Kaggle T4 GPUs.",
+    tags: ["Multimodal Learning", "Bengali NLP", "Cross-attention Fusion", "Model Stacking", "Low-resource Languages"],
+    links: [{ label: "Announcement (LinkedIn)", href: "https://www.linkedin.com/feed/update/urn:li:activity:7528626250588860416/" }],
   },
 ];
 
@@ -221,7 +233,7 @@ export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" |
 export type Project = {
   title: string;
   category: ProjectCategory;
-  kind?: "industrialVisit" | "video";
+  kind?: "industrialVisit" | "video" | "post";
   categoryLabel: string;
   status: "Completed" | "Completed · Paper Under Review" | "In Progress" | "Planned";
   summary: string;
@@ -229,7 +241,7 @@ export type Project = {
   tech: string[];
   image:
     | "robot" | "vision" | "automation" | "ml" | "web" | "rfid" | "chat" | "restaurant" | "oled"
-    | "frozenlake" | "youtubeCollage" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
+    | "frozenlake" | "bengaliDisaster" | "youtubeCollage" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
     | "powerStationVisit" | "transcomVisit";
   link?: string;
 };
@@ -348,6 +360,24 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "FastAPI", "React", "LLM Agents", "GitOps", "SLO/SLI"],
     image: "chabagan",
+  },
+  {
+    title: "Multimodal Bengali Disaster Classification (1st Place, CUET ML Contest 2.0)",
+    category: "ml",
+    kind: "post",
+    categoryLabel: "Multimodal Learning · Bengali NLP · Computer Vision",
+    status: "Completed",
+    summary:
+      "A caption-plus-image classifier for eight disaster types in Bengali social and news posts. It won first place on both leaderboards, and its paper was accepted.",
+    details: [
+      "MuRIL, BanglaBERT and EVA-02-Large encoders under one frozen 5-fold protocol",
+      "Cross-attention multimodal fusion lifted macro-F1 from 0.9767 (text only) to 0.9921",
+      "Gradient-boosted stacking, Dirichlet blending and per-class log-bias calibration: 0.9956 OOF macro-F1",
+      "Confidence-gated Bengali linguistic rules; 0.99571 public-leaderboard macro-F1, ranked 1st",
+    ],
+    tech: ["PyTorch", "Transformers", "MuRIL", "EVA-02", "LightGBM", "Kaggle"],
+    image: "bengaliDisaster",
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7528626250588860416/",
   },
   {
     title: "AI-Assisted Industrial Bottle Inspection & Rejection",

@@ -121,7 +121,7 @@ export const researchWork = [
     summary:
       "Eight-class multimodal disaster classification on Bengali caption–image posts (BanglaCalamityMMD). Cross-attention fusion of MuRIL text and EVA-02 vision features, a three-layer meta-learner, macro-F1 calibration and confidence-gated Bengali linguistic rules reach 0.9957 macro-F1, all on free Kaggle T4 GPUs.",
     tags: ["Multimodal Learning", "Bengali NLP", "Cross-attention Fusion", "Model Stacking", "Low-resource Languages"],
-    links: [{ label: "Announcement (LinkedIn)", href: "https://www.linkedin.com/feed/update/urn:li:activity:7528626250588860416/" }],
+    links: [{ label: "Code", href: "https://github.com/rafilovestosuffer/Cuet_ML_contest_2.0" }],
   },
 ];
 
@@ -233,7 +233,8 @@ export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" |
 export type Project = {
   title: string;
   category: ProjectCategory;
-  kind?: "industrialVisit" | "video" | "post";
+  /** teamRepo: lives in a teammate's GitHub account. */
+  kind?: "industrialVisit" | "video" | "teamRepo";
   categoryLabel: string;
   status: "Completed" | "Completed · Paper Under Review" | "In Progress" | "Planned";
   summary: string;
@@ -257,7 +258,7 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
   { key: "content", label: "AI/ML Education & Content Creation" },
 ];
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   {
     title: "AI/ML & Robotics Explainer Videos on YouTube",
     category: "content",
@@ -364,7 +365,7 @@ export const projects: Project[] = [
   {
     title: "Multimodal Bengali Disaster Classification (1st Place, CUET ML Contest 2.0)",
     category: "ml",
-    kind: "post",
+    kind: "teamRepo",
     categoryLabel: "Multimodal Learning · Bengali NLP · Computer Vision",
     status: "Completed",
     summary:
@@ -377,7 +378,7 @@ export const projects: Project[] = [
     ],
     tech: ["PyTorch", "Transformers", "MuRIL", "EVA-02", "LightGBM", "Kaggle"],
     image: "bengaliDisaster",
-    link: "https://www.linkedin.com/feed/update/urn:li:activity:7528626250588860416/",
+    link: "https://github.com/rafilovestosuffer/Cuet_ML_contest_2.0",
   },
   {
     title: "AI-Assisted Industrial Bottle Inspection & Rejection",
@@ -655,6 +656,12 @@ export const projects: Project[] = [
     link: "https://lnkd.in/p/gi-ctSwu",
   },
 ];
+/** Display order: planned projects always come last within their section. */
+export const projects: Project[] = [
+  ...projectList.filter((p) => p.status !== "Planned"),
+  ...projectList.filter((p) => p.status === "Planned"),
+];
+
 
 export const experience = [
   {

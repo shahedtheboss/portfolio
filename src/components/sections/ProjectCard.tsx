@@ -15,7 +15,7 @@ const bracket =
 
 /** `late` is true for cards mounted after hydration ("View more"). */
 export function ProjectCard({ project, late = false }: { project: Project; late?: boolean }) {
-  const isVisit = project.kind === "industrialVisit" || project.kind === "post";
+  const isVisit = project.kind === "industrialVisit";
   const { ref: chipsRef, hidden: chipsHidden } = useMaskReveal<HTMLUListElement>(late, 0.3);
   return (
     <Tilt className="h-full" max={3}>
@@ -76,7 +76,7 @@ export function ProjectCard({ project, late = false }: { project: Project; late?
             >
               {isVisit ? <Linkedin size={14} /> : project.kind === "video" ? <Youtube size={14} /> : <Github size={14} />}
               {isVisit
-                ? project.kind === "post" ? "View announcement on LinkedIn" : "View post on LinkedIn"
+                ? "View post on LinkedIn"
                 : project.kind === "video"
                   ? "View channel on YouTube"
                   : "View source on GitHub"}

@@ -11,8 +11,8 @@ describe("certifications", () => {
     });
   });
 
-  it("lists all six certificates with issuer and description", () => {
-    expect(certifications).toHaveLength(6);
+  it("lists all seven certificates with issuer and description", () => {
+    expect(certifications).toHaveLength(7);
     for (const item of certifications) {
       expect(item.title.length).toBeGreaterThan(0);
       expect(item.issuer.length).toBeGreaterThan(0);

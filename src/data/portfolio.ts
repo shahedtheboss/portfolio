@@ -96,6 +96,23 @@ export const researchInterests = [
   },
 ];
 
+/** Research outputs shown under the research interests. Keep statuses honest. */
+export const researchWork = [
+  {
+    title:
+      "Pre-registered Multi-Seed Comparison of DQN Family and Guided Rainbow Agents for Simulated Mobile Robot Navigation",
+    status: "Paper under review",
+    venue: "Robotica",
+    summary:
+      "Under one identical setup, how do DQN, Double DQN, Dueling Double DQN and Rainbow DQN differ in learning speed, success, safety and generalisation for mapless LiDAR navigation of a TurtleBot3, and how much does a decaying scripted guide help? 125 pre-registered runs across five Gazebo worlds.",
+    tags: ["Deep RL", "ROS 2", "Gazebo", "TurtleBot3", "Pre-registration", "Reproducibility"],
+    links: [
+      { label: "Code", href: "https://github.com/shahedtheboss/turtle-bot-research" },
+      { label: "Data (Zenodo)", href: "https://doi.org/10.5281/zenodo.24313470" },
+    ],
+  },
+];
+
 export type SkillGroup = {
   title: string;
   level: "Currently Practicing" | "Working Knowledge" | "Engineering Foundations";
@@ -199,14 +216,14 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" | "automation";
+export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" | "automation" | "content";
 
 export type Project = {
   title: string;
   category: ProjectCategory;
   kind?: "industrialVisit";
   categoryLabel: string;
-  status: "Completed" | "Completed · Ongoing Research" | "In Progress" | "Planned";
+  status: "Completed" | "Completed · Paper Under Review" | "In Progress" | "Planned";
   summary: string;
   details: string[];
   tech: string[];
@@ -225,23 +242,41 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
   { key: "embedded", label: "Embedded Systems and Electronics" },
   { key: "web", label: "Web Development" },
   { key: "automation", label: "Industrial Automation" },
+  { key: "content", label: "AI/ML Education & Content Creation" },
 ];
 
 export const projects: Project[] = [
   {
+    title: "\"Your AI Doesn't Actually Think\" — AI/ML Motion-Graphics Reel",
+    category: "content",
+    categoryLabel: "Educational Video · Motion Graphics · Remotion",
+    status: "Completed",
+    summary:
+      "A short-form explainer for Instagram Reels and YouTube Shorts on how language models predict tokens instead of thinking, built entirely in code with no stock footage.",
+    details: [
+      "Fully programmatic 1080×1920, 30 fps video built with React, TypeScript and Remotion",
+      "Scenes on tokens, next-token probabilities, model layers and AI agents",
+      "Reusable components: particle fields, neural-network visuals, kinetic text and timed captions",
+      "SRT subtitle and narration export script for quick re-edits",
+    ],
+    tech: ["React", "TypeScript", "Remotion", "Motion Design"],
+    image: "ml",
+  },
+  {
     title: "DQN-Based Robot Navigation & Obstacle Avoidance Research",
     category: "robotics",
     categoryLabel: "Reinforcement Learning · Robotics · ROS 2",
-    status: "Completed · Ongoing Research",
+    status: "Completed · Paper Under Review",
     summary:
-      "A robot navigation system where a deep reinforcement learning agent selects movement actions from environmental observations.",
+      "A pre-registered, multi-seed comparison of DQN-family agents learning mapless LiDAR navigation for a TurtleBot3 in ROS 2 and Gazebo. The study is complete and the paper is under review.",
     details: [
-      "DQN-based action selection from sensor inputs",
-      "Reward-function design for navigation & obstacle avoidance",
-      "Experience replay and target networks",
-      "ROS 2 communication and simulation integration",
+      "DQN, Double DQN, Dueling DQN and Rainbow DQN implemented from scratch in PyTorch",
+      "125 training runs: 5 agents × 5 worlds × 5 seeds, frozen by git-tagged pre-registration",
+      "Parallel headless Gazebo training in simulated time, faster than real time",
+      "Statistics: IQM, bootstrap CIs, Wilson intervals, effect sizes, Holm-corrected tests",
+      "Results and trained models released on Zenodo (DOI 10.5281/zenodo.24313470)",
     ],
-    tech: ["Python", "PyTorch", "DQN", "ROS 2", "Gazebo"],
+    tech: ["Python", "PyTorch", "DQN", "Rainbow DQN", "ROS 2", "Gazebo"],
     image: "robot",
     link: "https://github.com/shahedtheboss/turtle-bot-research",
   },
@@ -263,6 +298,22 @@ export const projects: Project[] = [
     link: "https://github.com/shahedtheboss/frozen-lake-dqn",
   },
   {
+    title: "Vision-Guided Robotic Arm in ROS 2",
+    category: "robotics",
+    categoryLabel: "Robotics · ROS 2 · Gazebo",
+    status: "In Progress",
+    summary:
+      "A simulated 3-joint robotic arm with a gripper and camera in ROS 2 and Gazebo, set up and extended step by step as groundwork for learning-based grasping.",
+    details: [
+      "Arm, gripper and camera running in Gazebo, driven through ros2_control controllers",
+      "Joint trajectory control and forward kinematics",
+      "Debugged rendering, controller and collision-model issues",
+      "Next: reinforcement learning for vision-guided pick-and-place",
+    ],
+    tech: ["ROS 2", "Gazebo", "ros2_control", "Python"],
+    image: "robot",
+  },
+  {
     title: "Self-Healing ML Platform with Drift-Triggered Retraining",
     category: "mlops",
     categoryLabel: "MLOps · Monitoring · Kubernetes",
@@ -276,6 +327,24 @@ export const projects: Project[] = [
       "Automatic retrain, shadow-deploy and canary release with rollback on drift",
     ],
     tech: ["MLflow", "Feast", "Airflow", "FastAPI", "Kubernetes", "Evidently", "Grafana"],
+    image: "mlops",
+  },
+  {
+    title: "CHA-BAGAN OPS AI — AI Incident Commander (Hackathon Finalist)",
+    category: "mlops",
+    categoryLabel: "AIOps · LLM Agents · SRE",
+    status: "Completed",
+    summary:
+      "Built in 24 hours at the AI Builders Hackathon 2026 grand finale by a team of four: an incident commander for a payments service mesh that measures user impact, attributes failures to a specific change with evidence, and recovers safely with humans in the loop.",
+    details: [
+      "User-visible SLI, 30-day error budget and a four-tier burn-rate ladder over telemetry replay",
+      "Attribution to the exact change, field and owner, with evidence, ruled-out causes and stated gaps",
+      "Bounded AI agent using allowlisted read-only tools; recovery passes a coded safety chain with human approval",
+      "GitOps-safe remediation through revert-PR sagas, with every step recorded as an event",
+      "At code freeze: 187 backend tests, 27/27 evaluation scenarios and 37/37 red-team attacks blocked",
+      "My role: frontend, web backend and mobile app",
+    ],
+    tech: ["Python", "FastAPI", "React", "LLM Agents", "GitOps", "SLO/SLI"],
     image: "mlops",
   },
   {
@@ -411,6 +480,21 @@ export const projects: Project[] = [
     tech: ["555 Timer", "Ultrasonic Sensor", "Analog Electronics"],
     image: "distance",
     link: "https://github.com/shahedtheboss/distance-detector-without-microcontroller",
+  },
+  {
+    title: "Interactive Rainbow DQN Explainer",
+    category: "web",
+    categoryLabel: "Interactive Teaching Site · Reinforcement Learning",
+    status: "Completed",
+    summary:
+      "An interactive website that explains the parts of Rainbow DQN to readers with little RL background, at research level rather than code level.",
+    details: [
+      "Covers NoisyNet, prioritized replay, n-step returns and C51, with DQN, Double DQN and Dueling DQN as background",
+      "Interactive comparisons, such as ε-greedy decay against NoisyNet exploration",
+      "Paper-style math typesetting, with each formula read out in plain language and as Python",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Math typesetting"],
+    image: "web",
   },
   {
     title: "Next Restaurant App",
@@ -579,7 +663,8 @@ export type Certification = {
     | "industrialAutomation"
     | "sciblitz"
     | "mieRobolution"
-    | "datathon";
+    | "datathon"
+    | "aiBuildersHackathon";
   award: string;
   title: string;
   issuer: string;
@@ -633,6 +718,14 @@ export const certifications: Certification[] = [
     issuer: "Department of CSE, CUET · Delineate",
     period: "2025",
     body: "Participated in the Datathon as a member of team Al-Wakeel, working on data analysis, problem-solving, and solution development.",
+  },
+  {
+    key: "aiBuildersHackathon",
+    award: "Finalist",
+    title: "AI Builders Hackathon 2026 — 24H Grand Finale",
+    issuer: "MU CSE Society · MU CSE FEST 2026 · Powered by Phitron",
+    period: "December 4–5, 2026 · Metropolitan University, Sylhet",
+    body: "Reached the 24-hour grand finale as one of the top 50 teams and built CHA-BAGAN OPS AI, an AI incident commander for a payments service mesh.",
   },
 ];
 

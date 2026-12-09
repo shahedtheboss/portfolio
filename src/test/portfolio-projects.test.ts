@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { identity, projectCategories, projects } from "@/data/portfolio";
 
 describe("Projects content", () => {
-  it("has the six project sections in the requested order", () => {
+  it("has the seven project sections in the requested order", () => {
     expect(projectCategories.map((c) => c.label)).toEqual([
       "Robotics and Reinforcement Learning",
       "MLOps and GenAI",
@@ -11,6 +11,7 @@ describe("Projects content", () => {
       "Embedded Systems and Electronics",
       "Web Development",
       "Industrial Automation",
+      "AI/ML Education & Content Creation",
     ]);
   });
 
@@ -19,14 +20,15 @@ describe("Projects content", () => {
     expect(robotics.map((p) => p.title)).toEqual([
       "DQN-Based Robot Navigation & Obstacle Avoidance Research",
       "Deep Q-Learning on FrozenLake",
+      "Vision-Guided Robotic Arm in ROS 2",
     ]);
-    expect(robotics[0]?.status).toBe("Completed · Ongoing Research");
+    expect(robotics[0]?.status).toBe("Completed · Paper Under Review");
   });
 
   it("lists the self-healing ML platform as planned under MLOps", () => {
     const mlops = projects.filter((p) => p.category === "mlops");
-    expect(mlops).toHaveLength(1);
-    expect(mlops[0]?.status).toBe("Planned");
+    expect(mlops).toHaveLength(2);
+    expect(mlops.some((p) => p.status === "Planned")).toBe(true);
   });
 
   it("files bottle inspection under machine learning", () => {

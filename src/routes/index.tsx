@@ -69,6 +69,7 @@ import {
   projectCategories,
   projects,
   researchInterests,
+  researchWork,
   skillGroups,
   type Certification,
   type Project,
@@ -126,6 +127,13 @@ const certificationMedia: Record<
   Certification["key"],
   { thumb: string; full: string; width: number; height: number; isPdf?: boolean }
 > = {
+  // Placeholder until the real certificate is added (replace the file in public/certificates/).
+  aiBuildersHackathon: {
+    thumb: "/certificates/ai-builders-hackathon-2026.svg",
+    full: "/certificates/ai-builders-hackathon-2026.svg",
+    width: 1200,
+    height: 900,
+  },
   mlContest: { thumb: certMlContest.url, full: certMlContest.url, width: 1280, height: 960 },
   industrialAutomation: {
     thumb: certIndustrialAutomation.url,
@@ -557,6 +565,52 @@ function Research() {
               </Reveal>
             );
           })}
+        </div>
+        <Reveal>
+          <p className="mt-14 font-mono text-[10px] tracking-[0.2em] text-primary">RESEARCH WORK</p>
+        </Reveal>
+        <div className="mt-4 border-t border-border">
+          {researchWork.map((work) => (
+            <Reveal key={work.title}>
+              <article className="grid gap-4 border-b border-border py-8 md:grid-cols-[5rem_1fr_1.4fr] md:gap-8">
+                <div>
+                  <span className="inline-block rounded-sm border border-primary/40 px-2 py-0.5 font-mono text-[10px] tracking-wider text-primary">
+                    {work.status.toUpperCase()}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold leading-snug text-foreground">{work.title}</h3>
+                  <p className="mt-2 font-mono text-[11px] text-muted-foreground">Submitted to {work.venue}</p>
+                </div>
+                <div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{work.summary}</p>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {work.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-sm border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-wrap gap-4">
+                    {work.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-mono text-xs text-primary underline-offset-4 hover:underline"
+                      >
+                        {link.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

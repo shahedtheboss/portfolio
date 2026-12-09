@@ -1,4 +1,4 @@
-import { Github, Linkedin, ScanLine } from "lucide-react";
+import { Github, Linkedin, Youtube, ScanLine } from "lucide-react";
 
 import { type Project } from "@/data/portfolio";
 import { Chip } from "@/components/motion/Chip";
@@ -74,8 +74,12 @@ export function ProjectCard({ project, late = false }: { project: Project; late?
               external
               className="mt-auto inline-flex items-center gap-2 self-start pt-5 font-mono text-xs text-primary"
             >
-              {isVisit ? <Linkedin size={14} /> : <Github size={14} />}
-              {isVisit ? "View post on LinkedIn" : "View source on GitHub"}
+              {isVisit ? <Linkedin size={14} /> : project.kind === "video" ? <Youtube size={14} /> : <Github size={14} />}
+              {isVisit
+                ? "View post on LinkedIn"
+                : project.kind === "video"
+                  ? "View channel on YouTube"
+                  : "View source on GitHub"}
             </DrawLink>
           )}
         </div>

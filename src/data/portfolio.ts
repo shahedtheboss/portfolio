@@ -221,7 +221,7 @@ export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" |
 export type Project = {
   title: string;
   category: ProjectCategory;
-  kind?: "industrialVisit";
+  kind?: "industrialVisit" | "video";
   categoryLabel: string;
   status: "Completed" | "Completed · Paper Under Review" | "In Progress" | "Planned";
   summary: string;
@@ -229,7 +229,7 @@ export type Project = {
   tech: string[];
   image:
     | "robot" | "vision" | "automation" | "ml" | "web" | "rfid" | "chat" | "restaurant" | "oled"
-    | "frozenlake" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
+    | "frozenlake" | "youtubeCollage" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
     | "powerStationVisit" | "transcomVisit";
   link?: string;
 };
@@ -247,20 +247,22 @@ export const projectCategories: { key: ProjectCategory; label: string }[] = [
 
 export const projects: Project[] = [
   {
-    title: "\"Your AI Doesn't Actually Think\" — AI/ML Motion-Graphics Reel",
+    title: "AI/ML & Robotics Explainer Videos on YouTube",
     category: "content",
-    categoryLabel: "Educational Video · Motion Graphics · Remotion",
+    kind: "video",
+    categoryLabel: "YouTube · Educational Video · Motion Graphics",
     status: "Completed",
     summary:
-      "A short-form explainer for Instagram Reels and YouTube Shorts on how language models predict tokens instead of thinking, built entirely in code with no stock footage.",
+      "Short explainers and project walkthroughs that make reinforcement learning, robotics and AI ideas easy to follow, with motion graphics built in code.",
     details: [
-      "Fully programmatic 1080×1920, 30 fps video built with React, TypeScript and Remotion",
-      "Scenes on tokens, next-token probabilities, model layers and AI agents",
-      "Reusable components: particle fields, neural-network visuals, kinetic text and timed captions",
-      "SRT subtitle and narration export script for quick re-edits",
+      "\"I trained a TurtleBot3 to navigate autonomously\": my Rainbow DQN navigation research, explained",
+      "\"One line of math from 1957 taught an AI to beat Atari games\": the Bellman equation behind DQN",
+      "\"The Future of AI\": a short on where AI and robotics are heading",
+      "Programmatic motion graphics with React, TypeScript and Remotion",
     ],
-    tech: ["React", "TypeScript", "Remotion", "Motion Design"],
-    image: "ml",
+    tech: ["YouTube", "Remotion", "React", "Motion Design", "Science Communication"],
+    image: "youtubeCollage",
+    link: "https://www.youtube.com/@shahedtheboss",
   },
   {
     title: "DQN-Based Robot Navigation & Obstacle Avoidance Research",

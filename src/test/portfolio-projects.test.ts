@@ -43,7 +43,7 @@ describe("Projects content", () => {
 
   it("never links outside the owner's own GitHub account", () => {
     for (const project of projects) {
-      if (project.link && project.kind !== "industrialVisit") {
+      if (project.link && project.kind !== "industrialVisit" && project.kind !== "video") {
         expect(project.link.startsWith(`${identity.github}/`)).toBe(true);
       }
     }

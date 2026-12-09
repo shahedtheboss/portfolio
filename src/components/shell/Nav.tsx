@@ -13,7 +13,7 @@ import { ScrollProgress } from "./ScrollProgress";
 import { ThemeToggle } from "./ThemeToggle";
 
 const linkClass =
-  "relative inline-flex items-center px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-foreground";
+  "relative inline-flex items-center px-3 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-foreground";
 
 /** Floating HUD bar: full at top, condensed after scrolling. */
 export function Nav() {
@@ -43,11 +43,11 @@ export function Nav() {
           className={cn(
             "pointer-events-auto relative flex h-12 items-center justify-between gap-3 border border-border bg-background/90 px-3 [@media(hover:hover)_and_(pointer:fine)]:bg-background/70 [@media(hover:hover)_and_(pointer:fine)]:backdrop-blur-md transition-[max-width] duration-500 ease-[var(--ease-out-expo)]",
             "w-full",
-            scrolled ? "max-w-[34rem]" : "max-w-[1400px]",
+            scrolled ? "max-w-[34rem]" : "max-w-[87.5rem]",
           )}
         >
           <a href="#home" className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-9 shrink-0 items-center justify-center border border-primary font-mono text-[10px] text-primary">
+            <span className="flex h-7 w-9 shrink-0 items-center justify-center border border-primary font-mono text-[0.625rem] text-primary">
               {identity.monogram}
             </span>
             <span
@@ -110,7 +110,7 @@ export function Nav() {
             {!scrolled && (
               <a
                 href="#projects"
-                className="hidden whitespace-nowrap border border-primary bg-primary px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
+                className="hidden whitespace-nowrap border border-primary bg-primary px-3 py-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
               >
                 Explore Projects
               </a>

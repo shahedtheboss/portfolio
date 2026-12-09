@@ -134,6 +134,17 @@
     border-color: var(--color-border);
   }
 
+  /* Desktop scale: rem-based sizes (type, spacing, container) grow on large screens. */
+  @media (min-width: 1600px) {
+    html { font-size: 106.25%; }
+  }
+  @media (min-width: 1880px) {
+    html { font-size: 118.75%; }
+  }
+  @media (min-width: 2400px) {
+    html { font-size: 137.5%; }
+  }
+
   html {
     scrollbar-width: thin;
     scrollbar-color: var(--n-2) transparent;
@@ -199,7 +210,7 @@
 /* Telemetry label: mono, tiny, spaced */
 @utility telemetry {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 0.65625rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-variant-numeric: tabular-nums;
@@ -221,7 +232,7 @@
 /* Page gutter + container */
 @utility container-x {
   width: 100%;
-  max-width: 1400px;
+  max-width: 87.5rem; /* 1400px at the base size; grows with the desktop scale below */
   margin-inline: auto;
   padding-inline: var(--gutter);
 }

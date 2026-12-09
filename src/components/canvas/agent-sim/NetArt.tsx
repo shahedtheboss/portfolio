@@ -11,7 +11,7 @@ export function NetArt() {
       <text
         x={34}
         y={62}
-        className="fill-n-4 font-mono text-[12px] tracking-[0.18em] max-md:hidden"
+        className="fill-n-4 font-mono text-[0.75rem] tracking-[0.18em] max-md:hidden"
       >
         POLICY NET
       </text>
@@ -45,7 +45,7 @@ export function NetArt() {
                 x={p.x}
                 y={p.y + 4}
                 textAnchor="middle"
-                className="fill-n-5 font-mono text-[11px]"
+                className="fill-n-5 font-mono text-[0.6875rem]"
               >
                 {ARROWS[i]}
               </text>
@@ -74,7 +74,7 @@ export function NetArt() {
         x={214}
         y={outs[3] ? outs[3].y + 30 : 340}
         textAnchor="middle"
-        className="fill-n-4 font-mono text-[12px] tracking-[0.18em] max-md:hidden"
+        className="fill-n-4 font-mono text-[0.75rem] tracking-[0.18em] max-md:hidden"
       >
         ACTION
       </text>

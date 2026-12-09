@@ -109,7 +109,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                             className="flex flex-wrap items-baseline justify-between gap-x-3 py-1.5 text-sm text-muted-foreground hover:text-primary"
                           >
                             <span>{c.label}</span>
-                            <span className="telemetry text-[10px] text-n-3">
+                            <span className="telemetry text-[0.625rem] text-n-3">
                               {pluralCount(c.projects, "project", "projects")}
                               {c.visits > 0 && ` · ${pluralCount(c.visits, "visit", "visits")}`}
                             </span>

@@ -53,7 +53,7 @@ export function CertText({
       </h3>
       <p className="mt-2 text-xs leading-relaxed text-primary">{item.issuer}</p>
       {item.period && (
-        <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">{item.period}</p>
+        <p className="mt-1.5 font-mono text-[0.6875rem] text-muted-foreground">{item.period}</p>
       )}
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
     </>

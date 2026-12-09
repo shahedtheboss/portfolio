@@ -25,7 +25,7 @@ function StaticFeed({ index, feed: f }: { index: number; feed: (typeof feeds)[nu
         <FeedArt index={index} draw={1} className="absolute inset-0 h-full w-full opacity-50" />
         <ScanOverlay />
         <p className="relative p-6 text-[length:var(--text-step-1)] leading-snug text-foreground">
-          <span className="telemetry mb-3 block text-[12px] text-primary">{f.label}</span>
+          <span className="telemetry mb-3 block text-[0.75rem] text-primary">{f.label}</span>
           {f.body}
         </p>
       </Panel>

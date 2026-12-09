@@ -35,7 +35,7 @@ export function Footer() {
         aria-hidden="true"
         className="telemetry border-b border-border px-[var(--gutter)] py-2 text-muted-foreground"
       >
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <div className="mx-auto flex max-w-[87.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-1">
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> ALL SYSTEMS NOMINAL
           </span>
@@ -51,7 +51,7 @@ export function Footer() {
       </span>
       <div className="container-x relative flex flex-col items-center gap-6 pb-24 pt-12 sm:pb-32">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-9 items-center justify-center border border-primary font-mono text-[10px] text-primary">
+          <span className="flex h-7 w-9 items-center justify-center border border-primary font-mono text-[0.625rem] text-primary">
             {identity.monogram}
           </span>
           <span className="display-type text-sm [font-stretch:110%]">{identity.name}</span>
@@ -65,7 +65,7 @@ export function Footer() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
+                  className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
                 >
                   {item.label}
                 </a>
@@ -87,7 +87,7 @@ export function Footer() {
             </a>
           ))}
         </div>
-        <p className="font-mono text-[11px] text-muted-foreground">
+        <p className="font-mono text-[0.6875rem] text-muted-foreground">
           © {new Date().getFullYear()} {identity.name}. All rights reserved.
         </p>
       </div>

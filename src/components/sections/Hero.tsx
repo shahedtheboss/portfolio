@@ -245,7 +245,7 @@ export function Hero() {
         aria-hidden="true"
         className="hero-cue pointer-events-none absolute inset-x-0 bottom-5 flex flex-col items-center gap-2"
       >
-        <span className="telemetry text-[9px] text-muted-foreground">SCROLL</span>
+        <span className="telemetry text-[0.5625rem] text-muted-foreground">SCROLL</span>
         <span className="relative block h-8 w-px overflow-hidden bg-n-1">
           <span className="cue-dot absolute inset-x-0 top-0 block h-2.5 bg-primary" />
         </span>

@@ -89,7 +89,7 @@ export function ProjectsDropdown({ active, linkClass }: { active: boolean; linkC
                   className="flex items-baseline justify-between gap-4 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-signal-dim hover:text-primary"
                 >
                   <span>{c.label}</span>
-                  <span className="telemetry shrink-0 text-[10px] text-n-3">
+                  <span className="telemetry shrink-0 text-[0.625rem] text-n-3">
                     {pluralCount(c.projects, "project", "projects")}
                     {c.visits > 0 && ` · ${pluralCount(c.visits, "visit", "visits")}`}
                   </span>

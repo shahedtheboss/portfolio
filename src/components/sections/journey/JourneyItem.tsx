@@ -82,12 +82,12 @@ export function JourneyItem({
           <span className="font-mono text-xs text-primary">{step}</span>
           <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>
           {status === "in-progress" && (
-            <span className="bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-semibold text-secondary-foreground">
+            <span className="bg-secondary px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold text-secondary-foreground">
               IN PROGRESS
             </span>
           )}
           {status === "ahead" && (
-            <span className="border border-n-3 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="border border-n-3 px-1.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground">
               AHEAD
             </span>
           )}

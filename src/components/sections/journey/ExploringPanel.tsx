@@ -20,7 +20,7 @@ export function ExploringPanel() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.8 }}
             transition={{ duration: 0.5, delay: i * stagger * 2, ease: ease.outExpo }}
-            className="inline-flex items-center border border-primary/50 bg-signal-dim px-2 py-0.5 font-mono text-[11px] leading-5 text-primary"
+            className="inline-flex items-center border border-primary/50 bg-signal-dim px-2 py-0.5 font-mono text-[0.6875rem] leading-5 text-primary"
           >
             {t}
           </motion.li>

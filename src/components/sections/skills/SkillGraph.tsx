@@ -134,7 +134,7 @@ export function SkillGraph({ active, onActivate, animate, controls }: SkillGraph
             )}
           >
             <LevelGlyph level={g.level} />
-            <span className="text-[11px] leading-tight [overflow-wrap:anywhere]">{g.title}</span>
+            <span className="text-[0.6875rem] leading-tight [overflow-wrap:anywhere]">{g.title}</span>
           </button>
         ))}
       </div>

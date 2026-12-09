@@ -54,7 +54,7 @@ function Feed({
             className="absolute inset-0 h-full w-full opacity-60"
           />
           <p className={cn(textCls, "relative max-w-[34ch] p-8 xl:p-12")}>
-            <span className="telemetry mb-4 block text-[12px] text-primary">{feed.label}</span>
+            <span className="telemetry mb-4 block text-[0.75rem] text-primary">{feed.label}</span>
             {feed.body}
           </p>
         </motion.div>

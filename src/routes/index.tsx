@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import portraitAsset from "@/assets/portrait.jpg.asset.json";
+import { identity } from "@/data/portfolio";
 import { About } from "@/components/sections/About";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
@@ -19,31 +20,99 @@ import { SideRail } from "@/components/shell/SideRail";
 import { useLenis } from "@/hooks/useLenis";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Md. Shahdath Hussain | Web Development, AI & Robotics" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Md. Shahdath Hussain — EEE undergraduate at CUET and web developer with 6 years of experience, expanding into AI, reinforcement learning, robotics, and intelligent control systems.",
-      },
-      { property: "og:title", content: "Md. Shahdath Hussain | Web Development, AI & Robotics" },
-      {
-        property: "og:description",
-        content:
-          "From building for the web to building intelligent systems — EEE student at CUET exploring AI, robotics, and reinforcement learning.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://shahdath-hussain.lovable.app/" },
-      { property: "og:image", content: `https://shahdath-hussain.lovable.app${portraitAsset.url}` },
-      {
-        name: "twitter:image",
-        content: `https://shahdath-hussain.lovable.app${portraitAsset.url}`,
-      },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://shahdath-hussain.lovable.app/" }],
-  }),
+  head: () => {
+    const site = "https://shahdath-hussain.lovable.app/";
+    const title = "Md. Shahdath Hussain (Shahed) | Robotics, AI & Reinforcement Learning Engineer";
+    const description =
+      "Md. Shahdath Hussain (Shahadat Hussain Shahed, shahedtheboss) is an EEE undergraduate at CUET (Chittagong University of Engineering and Technology) working on deep reinforcement learning, ROS 2 robotics, machine learning and web development. Research, projects, certifications and contact.";
+    const image = `https://shahdath-hussain.lovable.app${portraitAsset.url}`;
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": `${site}#person`,
+          name: "Md. Shahdath Hussain",
+          alternateName: ["Shahdath Hussain", "Shahadat Hussain Shahed", "Shahadat Hussain", "Shahed", "shahedtheboss"],
+          url: site,
+          image,
+          email: `mailto:${identity.email}`,
+          jobTitle: "Robotics & AI Engineer (EEE Undergraduate)",
+          description,
+          affiliation: {
+            "@type": "CollegeOrUniversity",
+            name: "Chittagong University of Engineering and Technology (CUET)",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "Chittagong University of Engineering and Technology (CUET)",
+          },
+          knowsAbout: [
+            "Deep Reinforcement Learning",
+            "Rainbow DQN",
+            "ROS 2",
+            "Gazebo",
+            "Autonomous Robot Navigation",
+            "Machine Learning",
+            "PyTorch",
+            "Multimodal Learning",
+            "Bengali NLP",
+            "Web Development",
+            "Industrial Automation",
+          ],
+          sameAs: [
+            identity.github,
+            identity.linkedin,
+            identity.youtube,
+            "https://doi.org/10.5281/zenodo.24313470",
+          ],
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${site}#website`,
+          url: site,
+          name: "Md. Shahdath Hussain — Portfolio",
+          inLanguage: "en",
+          author: { "@id": `${site}#person` },
+        },
+        {
+          "@type": "ProfilePage",
+          url: site,
+          name: title,
+          mainEntity: { "@id": `${site}#person` },
+        },
+      ],
+    };
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { name: "author", content: "Md. Shahdath Hussain" },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
+        {
+          name: "keywords",
+          content:
+            "Shahdath Hussain, Md. Shahdath Hussain, Shahadat Hussain Shahed, shahedtheboss, CUET, EEE, robotics, reinforcement learning, Rainbow DQN, ROS 2, TurtleBot3, machine learning, portfolio, Bangladesh",
+        },
+        { property: "og:site_name", content: "Md. Shahdath Hussain" },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "profile" },
+        { property: "profile:first_name", content: "Shahdath" },
+        { property: "profile:last_name", content: "Hussain" },
+        { property: "profile:username", content: "shahedtheboss" },
+        { property: "og:url", content: site },
+        { property: "og:image", content: image },
+        { property: "og:image:alt", content: "Portrait of Md. Shahdath Hussain" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image },
+      ],
+      links: [{ rel: "canonical", href: site }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    };
+  },
   component: Portfolio,
 });
 

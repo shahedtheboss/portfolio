@@ -86,6 +86,7 @@ export const Route = createFileRoute("/")({
     return {
       meta: [
         { title },
+        { name: "google-site-verification", content: "zef3aD2RNVvQzmNhmGELUfsMl_QoadclNYzMUvkcmyU" },
         { name: "description", content: description },
         { name: "author", content: "Md. Shahdath Hussain" },
         { name: "robots", content: "index, follow, max-image-preview:large" },

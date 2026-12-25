@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 
 import { lockScroll, unlockScroll } from "@/hooks/useLenis";
@@ -79,6 +80,12 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 <X size={18} />
               </button>
             </div>
+            <Link
+              to="/cv"
+              className="mt-8 self-start border border-n-2 px-4 py-2.5 text-sm text-foreground hover:border-primary hover:text-primary"
+            >
+              One-page CV
+            </Link>
             <ul className="my-auto py-8">
               {navItems.map((item, i) => (
                 <motion.li

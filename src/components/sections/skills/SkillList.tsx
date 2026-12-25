@@ -1,10 +1,10 @@
 import { skillGroups } from "@/data/portfolio";
-import { Chip } from "@/components/motion/Chip";
 import { Panel } from "@/components/motion/Panel";
 import { useReveal } from "@/components/motion/useReveal";
 import { cn } from "@/lib/utils";
 
 import { LevelGlyph } from "./LevelGlyph";
+import { SkillProof } from "./SkillProof";
 
 function GroupPanel({
   group,
@@ -40,20 +40,13 @@ function GroupPanel({
         bodyClassName="p-5"
       >
         <h3 className="font-display text-lg font-semibold text-foreground">{group.title}</h3>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {group.skills.map((skill, i) => (
-            <li
-              key={skill}
-              style={{ transitionDelay: hidden ? "0ms" : `${Math.min(i * 40, 400)}ms` }}
-              className={cn(
-                "transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
-                hidden && "translate-y-2 opacity-0",
-              )}
-            >
-              <Chip>{skill}</Chip>
-            </li>
-          ))}
-        </ul>
+        <SkillProof
+          skills={group.skills}
+          chipClassName={cn(
+            "transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
+            hidden && "translate-y-2 opacity-0",
+          )}
+        />
       </Panel>
     </div>
   );

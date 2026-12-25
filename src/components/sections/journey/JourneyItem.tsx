@@ -36,9 +36,7 @@ function Node({ status }: { status: RouteStatus }) {
     <span
       className={cn(
         "block h-3 w-3 rounded-full border",
-        status === "completed"
-          ? "border-primary bg-primary shadow-[0_0_10px_var(--primary)]"
-          : "border-n-3 bg-background",
+        status === "completed" ? "border-n-4 bg-n-4" : "border-n-3 bg-background",
       )}
     />
   );
@@ -79,7 +77,7 @@ export function JourneyItem({
         <div
           className={cn("flex flex-wrap items-baseline gap-x-3 gap-y-1", left && "md:justify-end")}
         >
-          <span className="font-mono text-xs text-primary">{step}</span>
+          <span className="font-mono text-xs text-muted-foreground">{step}</span>
           <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>
           {status === "in-progress" && (
             <span className="bg-secondary px-1.5 py-0.5 font-mono text-[0.625rem] font-semibold text-secondary-foreground">

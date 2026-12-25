@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { identity, projectCategories, projects } from "@/data/portfolio";
+import {
+  identity,
+  projectCategories,
+  projectId,
+  projects,
+  skillEvidence,
+  skillGroups,
+} from "@/data/portfolio";
 
 describe("Projects content", () => {
   it("has the seven project sections in the requested order", () => {
@@ -43,7 +50,12 @@ describe("Projects content", () => {
 
   it("never links outside the owner's own GitHub account", () => {
     for (const project of projects) {
-      if (project.link && project.kind !== "industrialVisit" && project.kind !== "video" && project.kind !== "teamRepo") {
+      if (
+        project.link &&
+        project.kind !== "industrialVisit" &&
+        project.kind !== "video" &&
+        project.kind !== "teamRepo"
+      ) {
         expect(project.link.startsWith(`${identity.github}/`)).toBe(true);
       }
     }
@@ -55,10 +67,31 @@ describe("Projects content", () => {
     expect(automation.filter((p) => p.kind === "industrialVisit")).toHaveLength(2);
   });
 
+  it("gives every project its own anchor", () => {
+    const ids = projects.map(projectId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("backs skills only with real, started projects", () => {
+    const skills = new Set(skillGroups.flatMap((g) => g.skills));
+    for (const [skill, images] of Object.entries(skillEvidence)) {
+      expect(skills.has(skill), skill).toBe(true);
+      for (const image of images) {
+        const project = projects.find((p) => p.image === image);
+        expect(project, `${skill}: ${image}`).toBeDefined();
+        expect(project?.status).not.toBe("Planned");
+      }
+    }
+  });
+
   it("pairs each visit with its post and photo collection", () => {
     const visits = projects.filter((p) => p.kind === "industrialVisit");
     expect(visits.map((p) => [p.title, p.link, p.image])).toEqual([
-      ["Chittagong Power Station — Industrial Visit", "https://lnkd.in/p/gtieb4-y", "powerStationVisit"],
+      [
+        "Chittagong Power Station — Industrial Visit",
+        "https://lnkd.in/p/gtieb4-y",
+        "powerStationVisit",
+      ],
       ["Transcom Beverages — Industrial Visit", "https://lnkd.in/p/gi-ctSwu", "transcomVisit"],
     ]);
   });

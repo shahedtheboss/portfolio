@@ -28,7 +28,7 @@ export function Experience() {
     >
       <div className="container-x">
         <SectionHeader
-          index="06"
+          index="07"
           id="experience-title"
           eyebrow="EXPERIENCE"
           title="Experience & engineering exposure"
@@ -56,6 +56,7 @@ export function Experience() {
                 period={item.period}
                 title={item.title}
                 body={item.body}
+                link={item.link}
               />
             ))}
           </ol>

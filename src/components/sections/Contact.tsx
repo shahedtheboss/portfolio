@@ -26,7 +26,7 @@ export function Contact() {
           </span>
           <div className="relative -mt-[0.2em] md:-mt-16">
             <p className="telemetry flex items-center gap-3 text-muted-foreground">
-              <span className="h-px w-10 bg-primary" aria-hidden="true" />
+              <span className="h-px w-10 bg-n-3" aria-hidden="true" />
               CONTACT
             </p>
             <h2
@@ -45,7 +45,21 @@ export function Contact() {
           exchange ideas.
         </p>
 
-        <h3 className="telemetry mt-16 text-primary">Contact me</h3>
+        <h3 className="mt-14 font-display text-xl font-semibold text-foreground md:text-2xl">
+          I'm open to
+        </h3>
+        <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+          {identity.openTo.map((o) => (
+            <li key={o.title} className="border-t-2 border-foreground pt-4">
+              <p className="font-display text-lg font-semibold text-foreground md:text-xl">
+                {o.title}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground md:text-base">{o.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="telemetry mt-16 text-muted-foreground">Contact me</h3>
         <ul className="mt-4 border-t border-border">
           {channels.map((channel, i) => (
             <ChannelRow

@@ -134,6 +134,11 @@ function RootShell({ children }: { children: ReactNode }) {
           }}
         />
         <HeadContent />
+        {/* Second Search Console owner. Kept here because route `meta` allows one tag per name. */}
+        <meta
+          name="google-site-verification"
+          content="2y0MUgemsd7-f27xs7TN4TWCttcaGPbiJYnnlA6FQe8"
+        />
       </head>
       <body>
         {children}

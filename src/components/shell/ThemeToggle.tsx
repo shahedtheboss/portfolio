@@ -56,6 +56,7 @@ export function ThemeToggle() {
     <button
       ref={ref}
       type="button"
+      data-theme-toggle
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}

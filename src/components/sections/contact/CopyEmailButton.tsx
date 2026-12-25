@@ -3,30 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/motion/Button";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* fall through to legacy path */
-  }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
-}
+import { copyText } from "@/lib/clipboard";
 
 /** Secondary button that copies the address and confirms for ~2 s. */
 export function CopyEmailButton({ email, className }: { email: string; className?: string }) {

@@ -9,7 +9,7 @@ export function AwardBadge({ award, className }: { award: string; className?: st
   return (
     <span
       className={cn(
-        "telemetry inline-flex items-center gap-1.5 border border-primary/60 bg-background/90 px-2.5 py-1 text-primary",
+        "telemetry inline-flex items-center gap-1.5 border border-n-2 bg-background/90 px-2.5 py-1 text-foreground",
         className,
       )}
     >
@@ -51,7 +51,7 @@ export function CertText({
       >
         {item.title}
       </h3>
-      <p className="mt-2 text-xs leading-relaxed text-primary">{item.issuer}</p>
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.issuer}</p>
       {item.period && (
         <p className="mt-1.5 font-mono text-[0.6875rem] text-muted-foreground">{item.period}</p>
       )}

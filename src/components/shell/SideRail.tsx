@@ -38,7 +38,7 @@ export function SideRail() {
         </nav>
         <div
           aria-hidden="true"
-          className="telemetry flex flex-col items-center gap-3 text-muted-foreground"
+          className="telemetry hidden flex-col items-center gap-3 text-muted-foreground min-[1500px]:flex"
         >
           <span className="[writing-mode:vertical-rl]">
             SUBSYSTEM {String(idx + 1).padStart(2, "0")}/{String(navItems.length).padStart(2, "0")}

@@ -19,6 +19,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-achieved: var(--achieved);
+  --color-achieved-foreground: var(--achieved-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -78,6 +80,9 @@
   --muted-foreground: var(--n-4);
   --primary: #1443d6;
   --primary-foreground: #f4f8ff;
+  /* Finished, public milestones, such as a presented paper. */
+  --achieved: #a8145f;
+  --achieved-foreground: #ffffff;
   --secondary: #b45a00;
   --secondary-foreground: #fff8ef;
   --destructive: #c22b2b;
@@ -109,6 +114,8 @@
   --n-5: #e7ecf2;
   --primary: #b6ff3c;
   --primary-foreground: #081200;
+  --achieved: #ff5fa8;
+  --achieved-foreground: #23000f;
   --secondary: #ffa62b;
   --secondary-foreground: #1a0e00;
   --destructive: #ff4d4d;
@@ -384,6 +391,12 @@
   }
 }
 
+/* Dialogs sit above the page's cursor layer, so they bring the normal pointer back. */
+html.has-custom-cursor [data-native-cursor],
+html.has-custom-cursor [data-native-cursor] :is(a, button, [role="option"]) {
+  cursor: auto;
+}
+
 /* Theme sweep: circular clip-path reveal driven from JS via --sweep-* vars */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -641,4 +654,36 @@ html[data-boot="done"] .type-wipe {
   mask-image:
     linear-gradient(to right, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.42) 45%, #000 85%),
     linear-gradient(to top, #000, rgb(0 0 0 / 0) 38%);
+}
+
+/* ───────── One-page CV on paper: ink on white, fitted to A4 ───────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+  html:has(.cv-page) {
+    font-size: 12.5px;
+    --background: #fff;
+    --foreground: #111;
+    --muted-foreground: #444;
+    --border: #bbb;
+  }
+  .cv-bar {
+    display: none;
+  }
+  .cv-page {
+    min-height: 0;
+  }
+  .cv-sheet {
+    max-width: none;
+    padding: 0;
+  }
+  .cv-part {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    padding-block: 1.1rem;
+  }
+  .cv-entry {
+    break-inside: avoid;
+  }
 }

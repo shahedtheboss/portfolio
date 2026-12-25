@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 
+import { DrawLink } from "@/components/motion/DrawLink";
 import { cn } from "@/lib/utils";
 
 import { useArmedInView } from "./useArmedInView";
@@ -10,10 +11,11 @@ type Props = {
   period: string;
   title: string;
   body: string;
+  link?: { label: string; href: string } | undefined;
 };
 
 /** A log entry that stamps in when the playhead reaches it. */
-export function LogEntry({ index, kind, period, title, body }: Props) {
+export function LogEntry({ index, kind, period, title, body, link }: Props) {
   const { ref, hidden, reduced } = useArmedInView<HTMLLIElement>("-35%");
   const lit = !hidden;
   const snap = reduced ? { duration: 0 } : { duration: 0.28, ease: [0.2, 0.9, 0.1, 1] as const };
@@ -47,7 +49,7 @@ export function LogEntry({ index, kind, period, title, body }: Props) {
             style={{ transformOrigin: "left center" }}
             className="absolute inset-x-0 top-0 h-px bg-primary shadow-[0_0_8px_var(--primary)]"
           />
-          <p className="telemetry flex flex-wrap items-center gap-x-3 gap-y-1 text-primary">
+          <p className="telemetry flex flex-wrap items-center gap-x-3 gap-y-1 text-foreground">
             <span aria-hidden="true" className="text-n-3">
               {String(index + 1).padStart(3, "0")}
             </span>
@@ -65,6 +67,15 @@ export function LogEntry({ index, kind, period, title, body }: Props) {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
           {body}
         </p>
+        {link && (
+          <DrawLink
+            href={link.href}
+            external={!link.href.startsWith("#")}
+            className="mt-4 inline-flex font-mono text-sm text-primary"
+          >
+            {link.label}
+          </DrawLink>
+        )}
       </motion.div>
     </li>
   );

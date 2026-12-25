@@ -86,6 +86,7 @@ export function CertViewer({ item, index, total, reduced, onClose, onStep }: Cer
       <div
         ref={dialog}
         role="dialog"
+        data-native-cursor
         aria-modal="true"
         aria-label={`Certificate ${index + 1} of ${total}: ${item.award} — ${item.title}`}
         className="relative grid max-h-[94vh] w-full max-w-6xl overflow-y-auto border border-border bg-card lg:grid-cols-[1.5fr_1fr]"
@@ -93,8 +94,9 @@ export function CertViewer({ item, index, total, reduced, onClose, onStep }: Cer
         <div className="flex items-center justify-center bg-background p-3 sm:p-6">
           <motion.img
             key={item.key}
-            {...(reduced ? {} : { layoutId: `cert-${item.key}` })}
-            transition={{ duration: 0.6, ease: ease.outExpo }}
+            initial={reduced ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, ease: ease.outExpo }}
             src={media.thumb}
             alt={`${item.award} — ${item.title}`}
             width={media.width}

@@ -34,7 +34,7 @@ export function Journey() {
     <section
       id="journey"
       aria-labelledby="journey-title"
-      className="relative scroll-mt-20 border-t border-border bg-surface py-24 md:py-32"
+      className="relative scroll-mt-20 overflow-x-clip border-t border-border bg-surface py-24 md:py-32"
     >
       <div className="container-x">
         <SectionHeader

@@ -8,7 +8,7 @@ export const feeds = [
   },
   {
     label: "Beyond technology —",
-    body: "I'm passionate about competitive gaming, where strategy and quick decisions matter, and adventure, which gives me opportunities to explore, embrace challenges, and step outside my comfort zone.",
+    body: "I'm passionate about competitive gaming (runner-up in the Intra EEE FIFA Tournament), where strategy and quick decisions matter, and adventure, which gives me opportunities to explore, embrace challenges, and step outside my comfort zone.",
   },
   {
     label: "What drives me —",

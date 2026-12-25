@@ -19,7 +19,7 @@ export function SkillReadout({ active, id }: { active: number; id: string }) {
   if (!group) return null;
   return (
     <div id={id} role="region" aria-label="Selected skill group" className="p-5">
-      <p className="telemetry flex items-center gap-3 text-primary">
+      <p className="telemetry flex items-center gap-3 text-muted-foreground">
         <LevelGlyph level={group.level} />
         {group.level.toUpperCase()}
       </p>

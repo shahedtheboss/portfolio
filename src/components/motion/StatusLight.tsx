@@ -3,13 +3,13 @@ import { cn } from "@/lib/utils";
 export type StatusTone = "ok" | "active" | "idle" | "warn";
 
 const tones: Record<StatusTone, string> = {
-  ok: "bg-primary",
+  ok: "bg-n-4",
   active: "bg-primary",
   idle: "bg-n-3",
   warn: "bg-secondary",
 };
 
-/** Decorative state light; pair with a text label for meaning. */
+/** Lime = live, amber = in progress, grey = done or idle. Decorative state light; pair with a text label for meaning. */
 export function StatusLight({ tone, className }: { tone: StatusTone; className?: string }) {
   const pulse = tone === "active" || tone === "warn";
   return (

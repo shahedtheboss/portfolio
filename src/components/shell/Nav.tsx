@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { LayoutGroup, motion } from "motion/react";
 import { Menu } from "lucide-react";
 
@@ -8,6 +9,7 @@ import { navItems } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 import { MobileMenu } from "./MobileMenu";
+import { PaletteButton } from "./PaletteButton";
 import { ProjectsDropdown } from "./ProjectsDropdown";
 import { ScrollProgress } from "./ScrollProgress";
 import { ThemeToggle } from "./ThemeToggle";
@@ -54,7 +56,7 @@ export function Nav() {
               className={cn(
                 "display-type truncate text-xs text-foreground [font-stretch:110%]",
                 scrolled && "hidden sm:inline",
-                !scrolled && "hidden min-[420px]:inline",
+                !scrolled && "hidden min-[420px]:inline lg:hidden min-[1400px]:inline",
               )}
             >
               {identity.name}
@@ -106,14 +108,15 @@ export function Nav() {
           )}
 
           <div className="flex items-center gap-2">
+            <PaletteButton />
             <ThemeToggle />
             {!scrolled && (
-              <a
-                href="#projects"
-                className="hidden whitespace-nowrap border border-primary bg-primary px-3 py-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
+              <Link
+                to="/cv"
+                className="hidden h-9 items-center whitespace-nowrap border border-primary bg-primary px-3 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex lg:hidden xl:inline-flex"
               >
-                Explore Projects
-              </a>
+                Quick CV
+              </Link>
             )}
             <button
               ref={menuBtn}

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import portraitAsset from "@/assets/portrait.jpg.asset.json";
 import { identity } from "@/data/portfolio";
 import { About } from "@/components/sections/About";
+import { RobotLab } from "@/components/lab/RobotLab";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
@@ -18,14 +19,16 @@ import { Grain } from "@/components/shell/Grain";
 import { Nav } from "@/components/shell/Nav";
 import { SideRail } from "@/components/shell/SideRail";
 import { useLenis } from "@/hooks/useLenis";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const site = "https://shahdath-hussain.lovable.app/";
+    const site = `${SITE_URL}/`;
     const title = "Md. Shahdath Hussain (Shahed) | Robotics, AI & Reinforcement Learning Engineer";
     const description =
       "Md. Shahdath Hussain (Shahadat Hussain Shahed, shahedtheboss) is an EEE undergraduate at CUET (Chittagong University of Engineering and Technology) working on deep reinforcement learning, ROS 2 robotics, machine learning and web development. Research, projects, certifications and contact.";
-    const image = `https://shahdath-hussain.lovable.app${portraitAsset.url}`;
+    const image = `${SITE_URL}${portraitAsset.url}`;
+    const card = `${SITE_URL}/social-card.jpg`;
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -33,7 +36,13 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           "@id": `${site}#person`,
           name: "Md. Shahdath Hussain",
-          alternateName: ["Shahdath Hussain", "Shahadat Hussain Shahed", "Shahadat Hussain", "Shahed", "shahedtheboss"],
+          alternateName: [
+            "Shahdath Hussain",
+            "Shahadat Hussain Shahed",
+            "Shahadat Hussain",
+            "Shahed",
+            "shahedtheboss",
+          ],
           url: site,
           image,
           email: `mailto:${identity.email}`,
@@ -86,7 +95,10 @@ export const Route = createFileRoute("/")({
     return {
       meta: [
         { title },
-        { name: "google-site-verification", content: "zef3aD2RNVvQzmNhmGELUfsMl_QoadclNYzMUvkcmyU" },
+        {
+          name: "google-site-verification",
+          content: "zef3aD2RNVvQzmNhmGELUfsMl_QoadclNYzMUvkcmyU",
+        },
         { name: "description", content: description },
         { name: "author", content: "Md. Shahdath Hussain" },
         { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -103,12 +115,17 @@ export const Route = createFileRoute("/")({
         { property: "profile:last_name", content: "Hussain" },
         { property: "profile:username", content: "shahedtheboss" },
         { property: "og:url", content: site },
-        { property: "og:image", content: image },
-        { property: "og:image:alt", content: "Portrait of Md. Shahdath Hussain" },
+        { property: "og:image", content: card },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        {
+          property: "og:image:alt",
+          content: "Md. Shahdath Hussain: robotics, reinforcement learning and web development",
+        },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
-        { name: "twitter:image", content: image },
+        { name: "twitter:image", content: card },
       ],
       links: [{ rel: "canonical", href: site }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
@@ -132,8 +149,13 @@ function Portfolio() {
         <Skills />
         <Projects />
         <Research />
-        <Experience />
         <Certifications />
+        <section aria-label="Robot navigation demo" className="border-t border-border">
+          <div className="container-x">
+            <RobotLab />
+          </div>
+        </section>
+        <Experience />
         <Journey />
         <Contact />
       </main>

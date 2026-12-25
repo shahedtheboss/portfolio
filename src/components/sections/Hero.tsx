@@ -100,20 +100,42 @@ export function Hero() {
       <SimHud hudRef={hudRef} interactive={fine} />
 
       <div className="container-x relative pb-24 pt-28 sm:pb-44 md:pt-36">
-        <p className="telemetry hero-rise flex items-center gap-3 text-primary" style={d(0)}>
-          <StatusLight tone="active" />
-          {identity.eyebrow}
-        </p>
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-12 md:grid-rows-[auto_auto_1fr] xl:grid-rows-[auto_1fr]">
+          <div className="order-1 md:col-span-7 md:row-start-1 lg:col-span-8">
+            <p
+              className="telemetry hero-rise flex items-start gap-3 leading-relaxed text-muted-foreground"
+              style={d(0)}
+            >
+              <StatusLight tone="active" className="mt-1" />
+              {/* Each role stays whole; a line may only break between roles. */}
+              <span className="[text-wrap:balance]">
+                {identity.roles.map((role, i) => (
+                  <Fragment key={role}>
+                    <span className="whitespace-nowrap">
+                      {role}
+                      {i < identity.roles.length - 1 && " ·"}
+                    </span>{" "}
+                  </Fragment>
+                ))}
+              </span>
+            </p>
 
-        <h1 className="display-type mt-6 text-[clamp(2rem,1rem+5.2vw,6rem)] [font-stretch:100%] [overflow-wrap:anywhere] xl:[font-stretch:125%]">
-          <Words text={identity.headlineA} from={0} />{" "}
-          <span className="text-primary">
-            <Words text={identity.headlineB} from={nA} />
-          </span>
-        </h1>
+            <p
+              className="display-type hero-rise mt-5 text-[clamp(1.25rem,0.9rem+1.5vw,2.1rem)] text-foreground"
+              style={d(60)}
+            >
+              {identity.name}
+            </p>
 
-        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-12 xl:mt-12">
-          <div className="row-start-2 md:row-start-auto md:col-span-12 lg:col-span-7 lg:row-start-1 xl:col-span-5 min-[1360px]:col-span-4">
+            <h1 className="display-type mt-5 text-[clamp(2rem,1rem+5.2vw,6rem)] [font-stretch:100%] [overflow-wrap:anywhere] md:text-[clamp(2.6rem,0.4rem+3.7vw,4.9rem)] xl:[font-stretch:125%]">
+              <Words text={identity.headlineA} from={0} />{" "}
+              <span className="text-primary">
+                <Words text={identity.headlineB} from={nA} />
+              </span>
+            </h1>
+          </div>
+
+          <div className="order-3 md:col-span-7 md:row-start-2 lg:col-span-8 xl:col-span-4">
             <p
               className="hero-rise max-w-2xl text-[length:var(--text-step-0)] leading-relaxed text-muted-foreground"
               style={d(550)}
@@ -170,16 +192,16 @@ export function Hero() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none mx-auto aspect-[510/285] w-full max-w-sm row-start-3 md:row-start-auto md:col-span-6 md:mx-0 md:max-w-none lg:col-span-7 lg:col-start-1 lg:row-start-2 xl:col-span-4 xl:col-start-6 xl:row-start-1 xl:self-center min-[1360px]:col-span-5 min-[1360px]:col-start-5 min-[1360px]:ml-0"
+            className="pointer-events-none mx-auto aspect-[510/285] order-4 w-full max-w-sm md:col-span-7 md:col-start-1 md:row-start-3 md:mx-0 md:max-w-md lg:col-span-8 xl:col-span-4 xl:col-start-5 xl:row-start-2 xl:max-w-none xl:self-center"
           >
             <RobotNet />
           </div>
 
           <div
-            className="row-start-1 md:row-start-auto md:col-span-6 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 xl:col-span-3 xl:col-start-10 xl:row-span-1"
+            className="order-2 md:col-span-5 md:col-start-8 md:row-span-3 md:row-start-1 lg:col-span-4 lg:col-start-9 xl:row-span-2"
             data-sim-ignore
           >
-            <div ref={tiltRef} className="portrait-tilt max-w-md">
+            <div ref={tiltRef} className="portrait-tilt max-w-lg">
               <Panel
                 label="OPERATOR ID"
                 meta={
@@ -205,7 +227,7 @@ export function Hero() {
                   <span aria-hidden="true" className="portrait-scan" />
                 </div>
                 <div className="border-t border-border p-4">
-                  <p className="telemetry text-primary">IDENTITY</p>
+                  <p className="telemetry text-muted-foreground">IDENTITY</p>
                   <dl className="mt-3 space-y-2">
                     {identityCard.map((row, i) => (
                       <div

@@ -7,14 +7,32 @@
 export const identity = {
   name: "Md. Shahdath Hussain",
   monogram: "MSH",
-  eyebrow: "WEB DEVELOPER · EEE STUDENT · AI & ROBOTICS",
-  headlineA: "Driven by Curiosity,",
-  headlineB: "Building Intelligent Systems",
+  roles: [
+    "EEE student",
+    "Active researcher",
+    "Embedded systems engineer",
+    "Industrial automation",
+    "AI & robotics",
+    "Web developer",
+  ],
+  headlineA: "I wire it, code it,",
+  headlineB: "and teach it to think.",
   tagline:
     "EEE Undergraduate at CUET | Web Developer with 6 Years of Experience | AI, Robotics & Reinforcement Learning",
   intro:
     "I'm an Electrical and Electronic Engineering student at CUET with approximately six years of experience in web development. Having spent years building for the web, I'm now expanding into artificial intelligence, reinforcement learning, robotics, and intelligent control systems — combining software development with engineering fundamentals to build systems that solve meaningful real-world problems.",
   status: "Currently exploring: Reinforcement Learning, Robotics, Deep Learning & Embedded Systems",
+  openTo: [
+    { title: "Internships", body: "Robotics, AI, automation and embedded systems" },
+    {
+      title: "Research positions",
+      body: "Reinforcement learning, robotics, robot navigation, NLP and deep learning",
+    },
+    {
+      title: "Freelance projects",
+      body: "Web development, autonomous agents, robotics, AI and machine learning",
+    },
+  ],
   email: "shahedshahadat0123@gmail.com",
   github: "https://github.com/shahedtheboss",
   linkedin: "https://www.linkedin.com/in/shahadat-hussain-shahed/",
@@ -23,7 +41,10 @@ export const identity = {
 
 export const identityCard = [
   { label: "Degree", value: "Electrical & Electronic Engineering" },
-  { label: "Institution", value: "Chittagong University of Engineering and Technology, Bangladesh" },
+  {
+    label: "Institution",
+    value: "Chittagong University of Engineering and Technology, Bangladesh",
+  },
   { label: "Experience", value: "Web Dev, ML, RL, Embedded Systems, Electronics" },
   { label: "Focus", value: "AI, Robotics & Intelligent Control" },
 ];
@@ -96,14 +117,29 @@ export const researchInterests = [
   },
 ];
 
-/** Research outputs shown under the research interests. Keep statuses honest. */
-export const researchWork = [
+export type ResearchWork = {
+  title: string;
+  /** "Paper under review" is shown as in progress (amber). */
+  status: "Paper under review" | "Presented";
+  venue: string;
+  venueLabel: string;
+  summary: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+  /** Sheet shown beside the paper: its first page. */
+  sheet: "robotica" | "bengali";
+  /** What the Cite button copies. Only published records: never a paper still under review. */
+  cite: { label: string; bibtex: string };
+};
+
+/** Research outputs shown above the research interests. Keep statuses honest. */
+export const researchWork: ResearchWork[] = [
   {
     title:
-      "Pre-registered Multi-Seed Comparison of DQN Family and Guided Rainbow Agents for Simulated Mobile Robot Navigation",
+      "A Pre-registered Multi-Seed Comparison of Deep Q-Network-Family Agents and Guided Rainbow for Simulated Mobile-Robot Navigation",
     status: "Paper under review",
     venue: "Robotica",
-    venueLabel: "Submitted to Robotica",
+    venueLabel: "Submitted to Robotica · with Homayun Kabir",
     summary:
       "Under one identical setup, how do DQN, Double DQN, Dueling Double DQN and Rainbow DQN differ in learning speed, success, safety and generalisation for mapless LiDAR navigation of a TurtleBot3, and how much does a decaying scripted guide help? 125 pre-registered runs across five Gazebo worlds.",
     tags: ["Deep RL", "ROS 2", "Gazebo", "TurtleBot3", "Pre-registration", "Reproducibility"],
@@ -111,17 +147,49 @@ export const researchWork = [
       { label: "Code", href: "https://github.com/shahedtheboss/turtle-bot-research" },
       { label: "Data (Zenodo)", href: "https://doi.org/10.5281/zenodo.24313470" },
     ],
+    sheet: "robotica",
+    cite: {
+      label: "Cite dataset",
+      bibtex: `@misc{hussain2026turtlebot,
+  author    = {Hussain, Md. Shahdath},
+  title     = {shahedtheboss/turtle-bot-research: Paper 1: DQN-family comparison, code and results},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24313470},
+  url       = {https://doi.org/10.5281/zenodo.24313470}
+}`,
+    },
   },
   {
     title:
-      "When Language Knows Better: Deterministic Linguistic Guards over a Probabilistic Multimodal Ensemble for Bengali Disaster Classification",
-    status: "Accepted",
-    venue: "IEEE CS CUET ML Contest 2.0",
-    venueLabel: "Accepted · IEEE CS CUET ML Contest 2.0 · 1st place, public and private leaderboards",
+      "When Language Leads the Look: A Calibrated Multimodal Ensemble for Bengali Disaster Classification",
+    status: "Presented",
+    venue: "IEEE ICCIT 2026",
+    venueLabel:
+      "Presented at IEEE ICCIT 2026 · Cox's Bazar, 18–20 December 2026 · with Mohammad Rahman",
     summary:
       "Eight-class multimodal disaster classification on Bengali caption–image posts (BanglaCalamityMMD). Cross-attention fusion of MuRIL text and EVA-02 vision features, a three-layer meta-learner, macro-F1 calibration and confidence-gated Bengali linguistic rules reach 0.9957 macro-F1, all on free Kaggle T4 GPUs.",
-    tags: ["Multimodal Learning", "Bengali NLP", "Cross-attention Fusion", "Model Stacking", "Low-resource Languages"],
+    tags: [
+      "Multimodal Learning",
+      "Bengali NLP",
+      "Cross-attention Fusion",
+      "Model Stacking",
+      "Low-resource Languages",
+    ],
     links: [{ label: "Code", href: "https://github.com/rafilovestosuffer/Cuet_ML_contest_2.0" }],
+    sheet: "bengali",
+    cite: {
+      label: "Cite paper",
+      bibtex: `@inproceedings{rahman2026language,
+  author    = {Rahman, Mohammad and Hussain, Md. Shahdath},
+  title     = {When Language Leads the Look: A Calibrated Multimodal Ensemble for {Bengali} Disaster Classification},
+  booktitle = {2026 29th International Conference on Computer and Information Technology (ICCIT)},
+  address   = {Cox's Bazar, Bangladesh},
+  month     = dec,
+  year      = {2026},
+  note      = {Paper ID 2845}
+}`,
+    },
   },
 ];
 
@@ -228,7 +296,8 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export type ProjectCategory = "robotics" | "mlops" | "ml" | "embedded" | "web" | "automation" | "content";
+export type ProjectCategory =
+  "robotics" | "mlops" | "ml" | "embedded" | "web" | "automation" | "content";
 
 export type Project = {
   title: string;
@@ -241,9 +310,30 @@ export type Project = {
   details: string[];
   tech: string[];
   image:
-    | "robot" | "vision" | "automation" | "ml" | "web" | "rfid" | "chat" | "restaurant" | "oled"
-    | "frozenlake" | "bengaliDisaster" | "youtubeCollage" | "roboticArm" | "chabagan" | "rainbowExplainer" | "mlops" | "secom" | "digits" | "distance" | "emp" | "todo" | "plc"
-    | "powerStationVisit" | "transcomVisit";
+    | "robot"
+    | "vision"
+    | "automation"
+    | "ml"
+    | "web"
+    | "rfid"
+    | "chat"
+    | "restaurant"
+    | "oled"
+    | "frozenlake"
+    | "bengaliDisaster"
+    | "youtubeCollage"
+    | "roboticArm"
+    | "chabagan"
+    | "rainbowExplainer"
+    | "mlops"
+    | "secom"
+    | "digits"
+    | "distance"
+    | "emp"
+    | "todo"
+    | "plc"
+    | "powerStationVisit"
+    | "transcomVisit";
   link?: string;
 };
 
@@ -268,9 +358,9 @@ const projectList: Project[] = [
     summary:
       "Short explainers and project walkthroughs that make reinforcement learning, robotics and AI ideas easy to follow, with motion graphics built in code.",
     details: [
-      "\"I trained a TurtleBot3 to navigate autonomously\": my Rainbow DQN navigation research, explained",
-      "\"One line of math from 1957 taught an AI to beat Atari games\": the Bellman equation behind DQN",
-      "\"The Future of AI\": a short on where AI and robotics are heading",
+      '"I trained a TurtleBot3 to navigate autonomously": my Rainbow DQN navigation research, explained',
+      '"One line of math from 1957 taught an AI to beat Atari games": the Bellman equation behind DQN',
+      '"The Future of AI": a short on where AI and robotics are heading',
       "Programmatic motion graphics with React, TypeScript and Remotion",
     ],
     tech: ["YouTube", "Remotion", "React", "Motion Design", "Science Communication"],
@@ -350,7 +440,7 @@ const projectList: Project[] = [
     categoryLabel: "AIOps · LLM Agents · SRE",
     status: "Completed",
     summary:
-      "Built in 24 hours at the AI Builders Hackathon 2026 grand finale by a team of four: an incident commander for a payments service mesh that measures user impact, attributes failures to a specific change with evidence, and recovers safely with humans in the loop.",
+      "Built in 24 hours at the AI Builders Hackathon 2026 grand finale by a team of four that ranked 1st of 270 in the preliminary round: an incident commander for a payments service mesh that measures user impact, attributes failures to a specific change with evidence, and recovers safely with humans in the loop.",
     details: [
       "User-visible SLI, 30-day error budget and a four-tier burn-rate ladder over telemetry replay",
       "Attribution to the exact change, field and owner, with evidence, ruled-out causes and stated gaps",
@@ -369,12 +459,12 @@ const projectList: Project[] = [
     categoryLabel: "Multimodal Learning · Bengali NLP · Computer Vision",
     status: "Completed",
     summary:
-      "A caption-plus-image classifier for eight disaster types in Bengali social and news posts. It won first place on both leaderboards, and its paper was accepted.",
+      "A caption-plus-image classifier for eight disaster types in Bengali social and news posts. It won first place on both leaderboards, and the paper was presented at IEEE ICCIT 2026.",
     details: [
       "MuRIL, BanglaBERT and EVA-02-Large encoders under one frozen 5-fold protocol",
       "Cross-attention multimodal fusion lifted macro-F1 from 0.9767 (text only) to 0.9921",
-      "Gradient-boosted stacking, Dirichlet blending and per-class log-bias calibration: 0.9956 OOF macro-F1",
-      "Confidence-gated Bengali linguistic rules; 0.99571 public-leaderboard macro-F1, ranked 1st",
+      "Gradient-boosted stacking, Dirichlet blending and per-class log-bias calibration",
+      "Confidence-gated Bengali linguistic rules; 0.9957 macro-F1, ranked 1st",
     ],
     tech: ["PyTorch", "Transformers", "MuRIL", "EVA-02", "LightGBM", "Kaggle"],
     image: "bengaliDisaster",
@@ -586,7 +676,8 @@ const projectList: Project[] = [
     category: "web",
     categoryLabel: "Web Development · MERN · Next.js",
     status: "Completed",
-    summary: "A website for a mathematics coaching private limited company, built with the MERN stack and Next.js.",
+    summary:
+      "A website for a mathematics coaching private limited company, built with the MERN stack and Next.js.",
     details: [
       "React-based frontend",
       "MERN-stack architecture",
@@ -637,7 +728,8 @@ const projectList: Project[] = [
     kind: "industrialVisit",
     categoryLabel: "Industrial Visit · Power Station",
     status: "Completed",
-    summary: "An industrial visit to Chittagong Power Station, documented through site photos and a PLC boiler troubleshooting presentation.",
+    summary:
+      "An industrial visit to Chittagong Power Station, documented through site photos and a PLC boiler troubleshooting presentation.",
     details: [],
     tech: ["Power Generation", "PLC", "Industrial Automation"],
     image: "powerStationVisit",
@@ -649,7 +741,8 @@ const projectList: Project[] = [
     kind: "industrialVisit",
     categoryLabel: "Industrial Visit · Beverage Manufacturing",
     status: "Completed",
-    summary: "An industrial visit to Transcom Beverages Ltd., documented through photos of the production equipment and factory premises.",
+    summary:
+      "An industrial visit to Transcom Beverages Ltd., documented through photos of the production equipment and factory premises.",
     details: [],
     tech: ["Beverage Manufacturing", "Industrial Automation"],
     image: "transcomVisit",
@@ -662,19 +755,62 @@ export const projects: Project[] = [
   ...projectList.filter((p) => p.status === "Planned"),
 ];
 
+/** Stable anchor for a project card. `image` is unique per project (covered by a test). */
+export const projectId = (p: Project) => `project-${p.image}`;
 
-export const experience = [
+/**
+ * Which projects show a skill in use, by project `image` key. List a project only when its own
+ * details or tech name the skill; skills with no entry stay plain, which is the honest label.
+ */
+export const skillEvidence: Record<string, Project["image"][]> = {
+  "HTML, CSS & JavaScript": ["rainbowExplainer", "todo"],
+  "Frontend development": ["chabagan", "restaurant", "emp"],
+  "Responsive web design": ["chat", "todo"],
+  "API integration": ["web", "rfid"],
+  "Deployment & hosting": ["restaurant", "todo"],
+  PyTorch: ["robot", "bengaliDisaster", "digits", "frozenlake", "ml"],
+  "Neural network fundamentals": ["digits", "ml"],
+  "Supervised learning": ["ml", "digits", "secom"],
+  "Tensor manipulation & model training": ["digits", "bengaliDisaster"],
+  "Model evaluation & experimental analysis": ["robot", "secom", "bengaliDisaster"],
+  "Deep Q-Networks (DQN)": ["robot", "frozenlake"],
+  "Experience replay": ["frozenlake"],
+  "Target networks": ["frozenlake"],
+  "Epsilon-greedy exploration": ["frozenlake"],
+  Python: ["robot", "chabagan", "secom", "digits"],
+  "C/C++ basics": ["rfid", "oled"],
+  "ROS 2 fundamentals": ["robot", "roboticArm"],
+  "Robot navigation concepts": ["robot"],
+  "Gazebo simulation workflows": ["robot", "roboticArm"],
+  "Sensor-to-action pipelines": ["robot"],
+  "Obstacle avoidance": ["robot"],
+  ESP32: ["rfid", "oled"],
+  "Analog & digital electronics": ["distance"],
+  "PLC programming": ["plc"],
+  "Siemens TIA Portal": ["plc"],
+  "Ladder logic": ["plc"],
+};
+
+export const experience: {
+  title: string;
+  period: string;
+  kind: string;
+  body: string;
+  /** Where a visitor can check it. */
+  link?: { label: string; href: string };
+}[] = [
   {
     title: "Independent Web Development",
     period: "~6 Years",
     kind: "Development Experience",
     body: "A sustained technical background building websites and web applications — frontend and backend implementation, deployment, debugging, and maintenance across personal and collaborative projects.",
+    link: { label: "See the code on GitHub", href: "https://github.com/shahedtheboss" },
   },
   {
     title: "MERN Stack Mentorship",
     period: "2021 – 2023",
     kind: "Teaching Experience",
-    body: "Tutored over thousands of students live in mastering MERN-stack web development at an educational platform.",
+    body: "Tutored thousands of students live in MERN-stack web development at an educational platform.",
   },
   {
     title: "Freelancing",
@@ -687,6 +823,7 @@ export const experience = [
     period: "Completed",
     kind: "Technical Training",
     body: "Hands-on training with Siemens TIA Portal, PLC programming and simulation, ladder logic, HMI systems, sensors and pneumatic systems, and conveyor automation — including a conveyor bottle-separation design exercise.",
+    link: { label: "See the certificate", href: "#certifications" },
   },
   {
     title: "Industrial Visits",
@@ -704,7 +841,10 @@ export type Certification = {
     | "sciblitz"
     | "mieRobolution"
     | "datathon"
-    | "aiBuildersHackathon";
+    | "aiBuildersHackathon"
+    | "iccit2026";
+  /** Short result shown as a label on the certificate. Must be backed by the entry itself. */
+  highlight?: string;
   award: string;
   title: string;
   issuer: string;
@@ -715,13 +855,34 @@ export type Certification = {
 export const certifications: Certification[] = [
   {
     key: "mlContest",
+    highlight: "1st prize",
     award: "1st Prize",
-    title: "CUET ML Contest 2.0 — Beginner Track",
+    title: "CUET ML Contest 2.0",
     issuer: "IEEE Computer Society CUET Student Branch Chapter",
-    body: "Secured first prize in the Beginner Track of the CUET ML Contest 2.0, organized by the IEEE Computer Society CUET Student Branch Chapter.",
+    body: "Secured first prize in the CUET ML Contest 2.0, organized by the IEEE Computer Society CUET Student Branch Chapter.",
+  },
+  {
+    key: "iccit2026",
+    highlight: "Paper presented",
+    award: "Certificate of Presentation",
+    title: "IEEE ICCIT 2026 — Paper Presentation",
+    issuer:
+      "29th International Conference on Computer and Information Technology · IEEE Bangladesh Section",
+    period: "December 18–20, 2026 · Long Beach Hotel, Cox's Bazar",
+    body: 'Paper 2845, "When Language Leads the Look: A Calibrated Multimodal Ensemble for Bengali Disaster Classification", co-authored with Mohammad Rahman and presented at the conference.',
+  },
+  {
+    key: "aiBuildersHackathon",
+    highlight: "1st of 270 in prelims",
+    award: "Finalist, 1st of 270 teams in the preliminary round",
+    title: "AI Builders Hackathon 2026 — 24H Grand Finale",
+    issuer: "MU CSE Society · MU CSE FEST 2026 · Powered by Phitron",
+    period: "December 4–5, 2026 · Metropolitan University, Sylhet",
+    body: "Ranked 1st among 270 teams in the preliminary round, then reached the 24-hour grand finale as one of the top 50 and built CHA-BAGAN OPS AI, an AI incident commander for a payments service mesh.",
   },
   {
     key: "pytorchBootcamp",
+    highlight: "100% grade",
     award: "Certificate of Excellence",
     title: "PyTorch Bootcamp",
     issuer: "OpenCV University · OpenCV.org",
@@ -730,7 +891,7 @@ export const certifications: Certification[] = [
   },
   {
     key: "industrialAutomation",
-    award: "Training Completion",
+    award: "Training Completion · 80 hours",
     title: "Industrial Automation Training",
     issuer: "IICT, CUET · EDGE Project, Bangladesh Computer Council (ICT Division)",
     period: "Apr – May 2026 · 80 hours",
@@ -759,28 +920,75 @@ export const certifications: Certification[] = [
     period: "2025",
     body: "Participated in the Datathon as a member of team Al-Wakeel, working on data analysis, problem-solving, and solution development.",
   },
-  {
-    key: "aiBuildersHackathon",
-    award: "Finalist",
-    title: "AI Builders Hackathon 2026 — 24H Grand Finale",
-    issuer: "MU CSE Society · MU CSE FEST 2026 · Powered by Phitron",
-    period: "December 4–5, 2026 · Metropolitan University, Sylhet",
-    body: "Reached the 24-hour grand finale as one of the top 50 teams and built CHA-BAGAN OPS AI, an AI incident commander for a payments service mesh.",
-  },
 ];
 
 export const journey = [
-  { step: "01", title: "Start of Programming", body: "Started learning C programming in junior high in 2017.", status: "completed" },
-  { step: "02", title: "Web Development", body: "Began teaching myself web development in 2020, and have been building and learning with it ever since.", status: "completed" },
-  { step: "03", title: "Python & ML", body: "Picked up Python basics and machine-learning fundamentals in 2024.", status: "completed" },
-  { step: "04", title: "EEE Foundations", body: "Electrical & electronic engineering fundamentals at CUET.", status: "completed" },
-  { step: "05", title: "PyTorch & Neural Networks", body: "Implementing and training neural networks.", status: "completed" },
-  { step: "06", title: "Reinforcement Learning", body: "Q-learning and Deep Q-Networks.", status: "completed" },
-  { step: "07", title: "ROS 2 & Navigation", body: "Robot-navigation systems and simulation.", status: "completed" },
-  { step: "08", title: "Building & Implementing RL Projects", body: "Building and implementing further reinforcement-learning projects.", status: "completed" },
-  { step: "09", title: "Paper Reproduction", body: "Reproducing research and running experiments.", status: "in-progress" },
-  { step: "10", title: "MLOps & Production Engineering", body: "Serving, monitoring and retraining models in production.", status: "in-progress" },
-  { step: "11", title: "Advanced RL & Control", body: "Future exploration of intelligent control.", status: "ahead" },
+  {
+    step: "01",
+    title: "Start of Programming",
+    body: "Started learning C programming in junior high in 2017.",
+    status: "completed",
+  },
+  {
+    step: "02",
+    title: "Web Development",
+    body: "Began teaching myself web development in 2020, and have been building and learning with it ever since.",
+    status: "completed",
+  },
+  {
+    step: "03",
+    title: "Python & ML",
+    body: "Picked up Python basics and machine-learning fundamentals in 2024.",
+    status: "completed",
+  },
+  {
+    step: "04",
+    title: "EEE Foundations",
+    body: "Electrical & electronic engineering fundamentals at CUET.",
+    status: "completed",
+  },
+  {
+    step: "05",
+    title: "PyTorch & Neural Networks",
+    body: "Implementing and training neural networks.",
+    status: "completed",
+  },
+  {
+    step: "06",
+    title: "Reinforcement Learning",
+    body: "Q-learning and Deep Q-Networks.",
+    status: "completed",
+  },
+  {
+    step: "07",
+    title: "ROS 2 & Navigation",
+    body: "Robot-navigation systems and simulation.",
+    status: "completed",
+  },
+  {
+    step: "08",
+    title: "Building & Implementing RL Projects",
+    body: "Building and implementing further reinforcement-learning projects.",
+    status: "completed",
+  },
+  {
+    step: "09",
+    title: "Paper Reproduction",
+    body: "Reproducing research and running experiments.",
+    status: "in-progress",
+  },
+  {
+    step: "10",
+    title: "MLOps & Production Engineering",
+    body: "Serving, monitoring and retraining models in production.",
+    status: "in-progress",
+  },
+  {
+    step: "11",
+    title: "Advanced RL & Control",
+    body: "Future exploration of intelligent control.",
+    status: "ahead",
+  },
 ];
 
 export const education = {

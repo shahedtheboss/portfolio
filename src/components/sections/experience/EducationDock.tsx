@@ -35,7 +35,7 @@ export function EducationDock() {
         label={<span aria-hidden="true">DOCK</span>}
         bodyClassName="p-6 sm:flex sm:items-center sm:gap-6 md:p-8"
       >
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-primary text-primary">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center border border-n-2 text-foreground">
           <GraduationCap size={26} aria-hidden="true" />
         </span>
         <div className="mt-4 sm:mt-0">
@@ -60,7 +60,7 @@ export function EducationDock() {
           transition={
             reduced ? { duration: 0 } : { duration: 0.5, delay: 0.55, ease: [0.2, 0.9, 0.1, 1] }
           }
-          className={`pointer-events-none absolute z-10 h-4 w-4 border-primary ${cls}`}
+          className={`pointer-events-none absolute z-10 h-4 w-4 border-n-3 ${cls}`}
         />
       ))}
     </motion.div>

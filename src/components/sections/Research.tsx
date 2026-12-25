@@ -6,7 +6,10 @@ import { SectionHeader } from "@/components/motion/SectionHeader";
 import { researchInterests, researchWork } from "@/data/portfolio";
 import { useFinePointer } from "@/hooks/useFinePointer";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { cn } from "@/lib/utils";
 
+import { CiteButton } from "./research/CiteButton";
+import { PaperSheet } from "./research/PaperSheet";
 import { ResearchRow } from "./research/ResearchRow";
 
 const researchIcons = [Brain, Cpu, Eye, Factory];
@@ -50,30 +53,38 @@ export function Research() {
           index="05"
           id="research-title"
           eyebrow="RESEARCH INTERESTS"
-          title={
-            <>
-              Where Engineering <span className="text-primary">Meets Intelligence</span>
-            </>
-          }
+          title="Where Engineering Meets Intelligence"
         />
-        <p className="mt-2 font-mono text-xs tracking-[0.2em] text-primary">RESEARCH WORK</p>
+        <p className="mt-2 font-mono text-xs tracking-[0.2em] text-muted-foreground">
+          RESEARCH WORK
+        </p>
         <div className="mb-16 mt-5 border-t border-border">
           {researchWork.map((work) => (
             <article
               key={work.title}
-              className="grid gap-6 border-b border-border py-10 md:py-14 lg:grid-cols-[1.2fr_1fr] lg:gap-14"
+              className="grid gap-6 border-b border-border py-10 md:py-14 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-x-10 xl:grid-cols-[17rem_minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-x-12"
             >
+              <PaperSheet sheet={work.sheet} />
               <div>
-                <span className="inline-block rounded-sm border border-primary/40 px-3 py-1 font-mono text-xs tracking-wider text-primary">
+                <span
+                  className={cn(
+                    "inline-block rounded-sm border px-3 py-1 font-mono tracking-wider",
+                    work.status === "Paper under review"
+                      ? "border-secondary/50 text-xs text-secondary"
+                      : "border-achieved bg-achieved text-sm font-bold text-achieved-foreground",
+                  )}
+                >
                   {work.status.toUpperCase()}
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-semibold leading-tight md:text-4xl text-foreground">
+                <h3 className="mt-5 font-display text-2xl font-semibold leading-tight md:text-3xl 2xl:text-4xl text-foreground">
                   {work.title}
                 </h3>
                 <p className="mt-4 font-mono text-sm text-muted-foreground">{work.venueLabel}</p>
               </div>
-              <div>
-                <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{work.summary}</p>
+              <div className="sm:col-start-2 xl:col-start-3">
+                <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+                  {work.summary}
+                </p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {work.tags.map((tag) => (
                     <li
@@ -96,6 +107,7 @@ export function Research() {
                       {link.label} ↗
                     </a>
                   ))}
+                  <CiteButton {...work.cite} />
                 </div>
               </div>
             </article>
@@ -117,7 +129,6 @@ export function Research() {
             />
           ))}
         </div>
-
       </div>
     </section>
   );

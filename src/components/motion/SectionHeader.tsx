@@ -24,7 +24,7 @@ export function SectionHeader({ index, id, eyebrow, title, large, className }: S
       </span>
       <div className="relative -mt-[0.2em] max-w-4xl md:-mt-16">
         <p className="telemetry flex items-center gap-3 text-muted-foreground">
-          <span className="h-px w-10 bg-primary" aria-hidden="true" />
+          <span className="h-px w-10 bg-n-3" aria-hidden="true" />
           {eyebrow}
         </p>
         <h2

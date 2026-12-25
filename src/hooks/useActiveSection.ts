@@ -6,8 +6,8 @@ export const SECTION_IDS = [
   "skills",
   "projects",
   "research",
-  "experience",
   "certifications",
+  "experience",
   "journey",
   "contact",
 ] as const;

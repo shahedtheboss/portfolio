@@ -15,7 +15,7 @@ type PanelProps = {
   scan?: boolean;
 };
 
-const corner = "pointer-events-none absolute h-2 w-2 border-primary";
+const corner = "pointer-events-none absolute h-2 w-2 border-n-3";
 
 /** Hairline box with corner brackets and an optional header strip. */
 export function Panel({

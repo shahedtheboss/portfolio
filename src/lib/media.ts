@@ -27,6 +27,10 @@ import visitPowerStation1 from "@/assets/visit-power-station-1.png.asset.json";
 import visitPowerStation2 from "@/assets/visit-power-station-2.png.asset.json";
 import visitTranscom1 from "@/assets/visit-transcom-1.png.asset.json";
 import visitTranscom2 from "@/assets/visit-transcom-2.png.asset.json";
+import certHackathon from "@/assets/cert-ai-builders-hackathon.jpg";
+import paperBengali from "@/assets/paper-bengali-contest.jpg";
+import paperRobotica from "@/assets/paper-robotica-first-page.jpg";
+import certIccit from "@/assets/cert-iccit-2026.jpg";
 import certMlContest from "@/assets/cert-ml-contest.png.asset.json";
 import certIndustrialAutomation from "@/assets/cert-industrial-automation.png.asset.json";
 import certSciblitz from "@/assets/cert-sciblitz.png.asset.json";
@@ -67,12 +71,12 @@ export const certificationMedia: Record<
   Certification["key"],
   { thumb: string; full: string; width: number; height: number; isPdf?: boolean }
 > = {
-  // Placeholder until the real certificate is added (replace the file in public/certificates/).
+  iccit2026: { thumb: certIccit, full: certIccit, width: 800, height: 604 },
   aiBuildersHackathon: {
-    thumb: "/certificates/ai-builders-hackathon-2026.svg",
-    full: "/certificates/ai-builders-hackathon-2026.svg",
-    width: 1200,
-    height: 900,
+    thumb: certHackathon,
+    full: certHackathon,
+    width: 1600,
+    height: 1131,
   },
   mlContest: { thumb: certMlContest.url, full: certMlContest.url, width: 1280, height: 960 },
   industrialAutomation: {
@@ -104,14 +108,33 @@ export const certificationMedia: Record<
   },
 };
 
+/** Sheets shown beside the research papers. */
+export const paperSheets = {
+  robotica: {
+    src: paperRobotica,
+    width: 968,
+    height: 890,
+    alt: "First page of the manuscript submitted to Robotica",
+    note: "Submitted manuscript",
+  },
+  bengali: {
+    src: paperBengali,
+    width: 1200,
+    height: 852,
+    alt: "First page of the contest version of this paper",
+    // Its printed title differs from the ICCIT one, so say which version this is.
+    note: "Contest version",
+  },
+};
+
 export const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "research", label: "Research" },
-  { id: "experience", label: "Experience" },
   { id: "certifications", label: "Certifications" },
+  { id: "experience", label: "Experience" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 
 import { projects, type projectCategories } from "@/data/portfolio";
 import { scrollToTarget } from "@/hooks/useLenis";
+import { onRevealProject } from "@/lib/reveal";
 import { Button } from "@/components/motion/Button";
 
 import { ProjectCard } from "../ProjectCard";
@@ -13,6 +14,10 @@ type Category = (typeof projectCategories)[number];
 /** One category: sticky numeral column with a scroll-progress line, card grid, View more/less. */
 export function CategoryBand({ category, index }: { category: Category; index: number }) {
   const [expanded, setExpanded] = useState(false);
+  useEffect(
+    () => onRevealProject((p) => p.category === category.key && setExpanded(true)),
+    [category.key],
+  );
   const band = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: band, offset: ["start center", "end center"] });
   const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -63,11 +68,11 @@ export function CategoryBand({ category, index }: { category: Category; index: n
               {category.label}
             </h3>
             <div className="mt-3 space-y-1">
-              <p className="telemetry text-primary">
+              <p className="telemetry text-muted-foreground">
                 {projectCount} {projectCount === 1 ? "PROJECT" : "PROJECTS"}
               </p>
               {visitCount > 0 && (
-                <p className="telemetry text-primary">
+                <p className="telemetry text-muted-foreground">
                   {visitCount} {visitCount === 1 ? "INDUSTRIAL VISIT" : "INDUSTRIAL VISITS"}
                 </p>
               )}

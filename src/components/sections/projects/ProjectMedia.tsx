@@ -1,5 +1,5 @@
 import type { Project } from "@/data/portfolio";
-import { projectImages } from "@/lib/media";
+import { projectImages, projectStills } from "@/lib/media";
 import { StatusLight, type StatusTone } from "@/components/motion/StatusLight";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +17,7 @@ const ease = "ease-[var(--ease-out-expo)]";
 export function ProjectMedia({ project, late }: { project: Project; late: boolean }) {
   const { ref, hidden } = useMaskReveal<HTMLDivElement>(late, 0.25);
   const image = projectImages[project.image];
+  const still = projectStills[project.image];
   const zoom = cn(
     "duration-[1400ms] transition-transform",
     ease,
@@ -36,14 +37,17 @@ export function ProjectMedia({ project, late }: { project: Project; late: boolea
         )}
       >
         {typeof image === "string" ? (
-          <img
-            src={image}
-            alt={`Illustration for ${project.title}`}
-            loading="lazy"
-            width={1200}
-            height={800}
-            className={cn("aspect-[3/2] w-full object-cover", zoom)}
-          />
+          <picture>
+            {still && <source media="(prefers-reduced-motion: reduce)" srcSet={still} />}
+            <img
+              src={image}
+              alt={`Illustration for ${project.title}`}
+              loading="lazy"
+              width={1200}
+              height={800}
+              className={cn("aspect-[3/2] w-full object-cover", zoom)}
+            />
+          </picture>
         ) : (
           <div className="grid aspect-[3/2] grid-cols-2 gap-1 overflow-hidden bg-background">
             {Array.from(image).map((src, index) => (

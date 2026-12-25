@@ -234,6 +234,7 @@ export const skillGroups: SkillGroup[] = [
       "Experience replay",
       "Target networks",
       "Epsilon-greedy exploration",
+      "Policy gradients & PPO",
     ],
   },
   {
@@ -319,6 +320,7 @@ export type Project = {
     | "chat"
     | "restaurant"
     | "oled"
+    | "rocket"
     | "frozenlake"
     | "bengaliDisaster"
     | "youtubeCollage"
@@ -384,6 +386,23 @@ const projectList: Project[] = [
     tech: ["Python", "PyTorch", "DQN", "Rainbow DQN", "ROS 2", "Gazebo"],
     image: "robot",
     link: "https://github.com/shahedtheboss/turtle-bot-research",
+  },
+  {
+    title: "Rocket Landing with PPO from Scratch",
+    category: "robotics",
+    categoryLabel: "Reinforcement Learning · PPO · Gymnasium",
+    status: "In Progress",
+    summary:
+      "Building Proximal Policy Optimization piece by piece in PyTorch to land a rocket in LunarLander-v3. The policy, value network and advantage estimates work; the clipped update and training loop come next.",
+    details: [
+      "Policy network that samples one of four engine actions from an 8-number state",
+      "Value network and GAE advantages, checked against cases worked out by hand",
+      "Next: the clipped objective, then the full training loop",
+      "Planned: results over 3 seeds, compared with a random pilot",
+    ],
+    tech: ["Python", "PyTorch", "Gymnasium", "PPO", "GAE"],
+    image: "rocket",
+    link: "https://github.com/shahedtheboss/rocket-landing-ppo",
   },
   {
     title: "Deep Q-Learning on FrozenLake",
@@ -777,6 +796,7 @@ export const skillEvidence: Record<string, Project["image"][]> = {
   "Experience replay": ["frozenlake"],
   "Target networks": ["frozenlake"],
   "Epsilon-greedy exploration": ["frozenlake"],
+  "Policy gradients & PPO": ["rocket"],
   Python: ["robot", "chabagan", "secom", "digits"],
   "C/C++ basics": ["rfid", "oled"],
   "ROS 2 fundamentals": ["robot", "roboticArm"],

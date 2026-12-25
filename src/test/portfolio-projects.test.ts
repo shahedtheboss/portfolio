@@ -22,10 +22,11 @@ describe("Projects content", () => {
     ]);
   });
 
-  it("puts the DQN research first in robotics, followed by FrozenLake DQN", () => {
+  it("puts the DQN research first in robotics, then rocket landing, then FrozenLake", () => {
     const robotics = projects.filter((p) => p.category === "robotics");
     expect(robotics.map((p) => p.title)).toEqual([
       "DQN-Based Robot Navigation & Obstacle Avoidance Research",
+      "Rocket Landing with PPO from Scratch",
       "Deep Q-Learning on FrozenLake",
       "Vision-Guided Robotic Arm in ROS 2",
     ]);

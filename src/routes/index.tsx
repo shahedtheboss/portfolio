@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import portraitAsset from "@/assets/portrait.jpg.asset.json";
@@ -19,6 +20,7 @@ import { Grain } from "@/components/shell/Grain";
 import { Nav } from "@/components/shell/Nav";
 import { SideRail } from "@/components/shell/SideRail";
 import { useLenis } from "@/hooks/useLenis";
+import { useSkipOffscreen } from "@/hooks/useSkipOffscreen";
 import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -135,7 +137,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Portfolio() {
+  const main = useRef<HTMLElement>(null);
   useLenis();
+  useSkipOffscreen(main);
   return (
     <div className="isolate min-h-screen bg-background text-foreground">
       <Grain />
@@ -143,7 +147,7 @@ function Portfolio() {
       <BootLoader />
       <Nav />
       <SideRail />
-      <main className="relative z-10">
+      <main ref={main} className="relative z-10">
         <Hero />
         <About />
         <Skills />

@@ -23,13 +23,18 @@ export function Nav() {
   const [menu, setMenu] = useState(false);
   const active = useActiveSection();
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
   const activeLabel = navItems.find((n) => n.id === active)?.label ?? "Home";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // A marker 80px down the page. Reading scrollY on every scroll would force a layout each time.
+    const el = marker.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry) setScrolled(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const closeMenu = () => {
@@ -39,11 +44,12 @@ export function Nav() {
 
   return (
     <>
+      <span ref={marker} aria-hidden="true" className="absolute left-0 top-20 h-px w-px" />
       <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:px-6">
         <nav
           aria-label="Main"
           className={cn(
-            "pointer-events-auto relative flex h-12 items-center justify-between gap-3 border border-border bg-background/90 px-3 [@media(hover:hover)_and_(pointer:fine)]:bg-background/70 [@media(hover:hover)_and_(pointer:fine)]:backdrop-blur-md transition-[max-width] duration-500 ease-[var(--ease-out-expo)]",
+            "pointer-events-auto relative flex h-12 items-center justify-between gap-3 border border-border bg-background/95 px-3 transition-[max-width] duration-500 ease-[var(--ease-out-expo)]",
             "w-full",
             scrolled ? "max-w-[34rem]" : "max-w-[87.5rem]",
           )}

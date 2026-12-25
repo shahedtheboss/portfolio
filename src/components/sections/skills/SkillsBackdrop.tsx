@@ -106,7 +106,7 @@ export function SkillsBackdrop() {
     const step = (dt: number) => {
       t += dt;
       ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = "rgba(0,0,0,0.045)";
+      ctx.fillStyle = `rgba(0,0,0,${1 - 0.955 ** (dt * 60)})`;
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = "source-over";
       ctx.lineCap = "round";
@@ -165,10 +165,12 @@ export function SkillsBackdrop() {
 
     let last = 0;
     const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      // The field drifts slowly: 30 updates a second is enough.
+      if (now - last < 30) return;
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
       last = now;
       step(dt);
-      raf = requestAnimationFrame(loop);
     };
     const start = () => {
       if (running || reduced || !visible || document.hidden) return;

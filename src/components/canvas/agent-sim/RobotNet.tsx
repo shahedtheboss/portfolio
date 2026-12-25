@@ -24,8 +24,19 @@ export function RobotNet({ className }: { className?: string }) {
     if (!svg) return;
     const $ = (id: string) => svg.querySelector<SVGElement>(`[data-id="${id}"]`);
     const all = (sel: string) => Array.from(svg.querySelectorAll<SVGElement>(sel));
+    // Only touch the DOM when a value visibly changes: every write costs a repaint.
+    const written = new WeakMap<Element, Record<string, string>>();
     const set = (el: Element | null, a: Record<string, string | number>) => {
-      if (el) for (const k in a) el.setAttribute(k, String(a[k]));
+      if (!el) return;
+      let seen = written.get(el);
+      if (!seen) written.set(el, (seen = {}));
+      for (const k in a) {
+        const raw = a[k];
+        const v = typeof raw === "number" ? String(Math.round(raw * 100) / 100) : String(raw);
+        if (seen[k] === v) continue;
+        seen[k] = v;
+        el.setAttribute(k, v);
+      }
     };
 
     const cores = LAYERS.map((n, l) =>
@@ -157,7 +168,7 @@ export function RobotNet({ className }: { className?: string }) {
         const el = pulseEls[i];
         if (still) return set(el ?? null, { opacity: 0 });
         if (!pl.on) {
-          if (rnd() < (running ? 0.04 : 0.012)) spawn(pl);
+          if (rnd() < (running ? 2.4 : 0.72) * dt) spawn(pl);
           return set(el ?? null, { opacity: 0 });
         }
         pl.p += dt * pl.speed * (running ? 1.4 : 0.6);
@@ -209,6 +220,11 @@ export function RobotNet({ className }: { className?: string }) {
     let tabVisible = !document.hidden;
     const frame = (ts: number) => {
       raf = 0;
+      // Slow, decorative motion: 30 updates a second leaves the rest of the frame for scrolling.
+      if (last && ts - last < 30) {
+        if (inView && tabVisible) raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016);
       last = ts;
       paint(dt, false);
@@ -245,7 +261,10 @@ export function RobotNet({ className }: { className?: string }) {
       viewBox={VIEW}
       aria-hidden="true"
       focusable="false"
-      className={cn("pointer-events-none block h-full w-full overflow-visible", className)}
+      className={cn(
+        "pointer-events-none block h-full w-full overflow-visible will-change-transform",
+        className,
+      )}
     >
       <NetArt />
       <RobotArt />

@@ -1,5 +1,3 @@
-import { motion } from "motion/react";
-
 import type { SkillGroup } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -19,18 +17,17 @@ export function LevelGlyph({
   return (
     <span aria-hidden="true" className="flex items-center gap-1">
       {[0, 1, 2].map((i) => (
-        <motion.span
+        <span
           key={i}
           className={cn(
             "h-2 w-2 border border-primary bg-signal-dim",
             shape === "circle" && "rounded-full",
             shape === "diamond" && "rotate-45",
           )}
-          animate={animate ? { opacity: [0.35, 1, 0.35] } : { opacity: 1 }}
-          transition={
+          style={
             animate
-              ? { duration: 1.8, repeat: Infinity, delay: i * 0.25, ease: "easeInOut" }
-              : { duration: 0.2 }
+              ? { animation: `glyph-pulse 1.8s ease-in-out ${i * 0.25}s infinite` }
+              : undefined
           }
         />
       ))}

@@ -71,14 +71,11 @@ export function ScanOverlay() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 opacity-70" style={{ backgroundImage: lines }} />
       {!reduced && (
-        <motion.div
-          className="absolute inset-x-0 top-0 h-1/3"
+        <div
+          className="absolute inset-x-0 top-0 h-1/3 [animation:scan-roll_5.5s_linear_infinite]"
           style={{
             background: "linear-gradient(to bottom, transparent, var(--signal-dim), transparent)",
           }}
-          initial={{ y: "-100%" }}
-          animate={{ y: "300%" }}
-          transition={{ duration: 5.5, ease: "linear", repeat: Infinity }}
         />
       )}
       <div

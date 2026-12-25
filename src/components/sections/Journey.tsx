@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { useScroll, useSpring } from "motion/react";
+import { useSpring } from "motion/react";
 
 import { journey } from "@/data/portfolio";
 import { SectionHeader } from "@/components/motion/SectionHeader";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useSectionProgress } from "@/hooks/useSectionProgress";
 
 import { ExploringPanel } from "./journey/ExploringPanel";
 import { JourneyItem } from "./journey/JourneyItem";
@@ -25,8 +26,8 @@ export function Journey() {
   const geom = useWaypoints(box, nodes, end, journey.length);
   const [reached, setReached] = useState(0);
 
-  const { scrollYProgress } = useScroll({ target: box, offset: ["start 65%", "end 55%"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const scrolled = useSectionProgress(box, 0.65, 0.55);
+  const progress = useSpring(scrolled, { stiffness: 140, damping: 30, mass: 0.4 });
 
   const armed = geom !== null && !reduced;
 

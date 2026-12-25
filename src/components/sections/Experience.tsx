@@ -1,9 +1,10 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
 import { SectionHeader } from "@/components/motion/SectionHeader";
 import { experience } from "@/data/portfolio";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useSectionProgress } from "@/hooks/useSectionProgress";
 import { spring } from "@/lib/motion";
 
 import { EducationDock } from "./experience/EducationDock";
@@ -12,11 +13,8 @@ import { LogEntry } from "./experience/LogEntry";
 export function Experience() {
   const listRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start 70%", "end 60%"],
-  });
-  const smooth = useSpring(scrollYProgress, spring);
+  const scrolled = useSectionProgress(listRef, 0.7, 0.6);
+  const smooth = useSpring(scrolled, spring);
   const fill = useTransform(smooth, (v) => (reduced ? 1 : Math.min(1, Math.max(0, v))));
   const headTop = useTransform(fill, (v) => `${v * 100}%`);
 

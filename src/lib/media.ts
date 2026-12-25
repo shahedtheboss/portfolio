@@ -15,7 +15,7 @@ import projectRfidAsset from "@/assets/project-rfid.png.asset.json";
 import projectChat from "@/assets/project-chat.jpg";
 import projectRestaurantAsset from "@/assets/project-restaurant.jpg.asset.json";
 import projectOledAsset from "@/assets/project-oled.png.asset.json";
-import projectRocket from "@/assets/project-rocket-landing.svg";
+import projectRocketVideo from "@/assets/project-rocket-landing.mp4";
 import projectRocketStill from "@/assets/project-rocket-landing-still.svg";
 import projectFrozenlakeAsset from "@/assets/project-frozenlake.jpg.asset.json";
 import projectMlopsAsset from "@/assets/project-mlops.jpg.asset.json";
@@ -42,9 +42,9 @@ import certDatathonPdf from "@/assets/cert-datathon.pdf.asset.json";
 import certPytorchJpg from "@/assets/cert-pytorch.jpg.asset.json";
 import certPytorchPdf from "@/assets/cert-pytorch.pdf.asset.json";
 
-/** Still versions of animated project pictures, for visitors who prefer reduced motion. */
-export const projectStills: Partial<Record<Project["image"], string>> = {
-  rocket: projectRocketStill,
+/** Projects whose picture moves. `projectImages` holds the still shown before it plays. */
+export const projectVideos: Partial<Record<Project["image"], string>> = {
+  rocket: projectRocketVideo,
 };
 
 export const projectImages: Record<Project["image"], string | readonly [string, string]> = {
@@ -57,7 +57,7 @@ export const projectImages: Record<Project["image"], string | readonly [string, 
   chat: projectChat,
   restaurant: projectRestaurantAsset.url,
   oled: projectOledAsset.url,
-  rocket: projectRocket,
+  rocket: projectRocketStill,
   frozenlake: projectFrozenlakeAsset.url,
   bengaliDisaster: projectBengaliDisaster,
   youtubeCollage: projectYoutubeCollage,

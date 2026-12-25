@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUp } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
+import { useSectionProgress } from "@/hooks/useSectionProgress";
 import { projects, type projectCategories } from "@/data/portfolio";
 import { scrollToTarget } from "@/hooks/useLenis";
 import { onRevealProject } from "@/lib/reveal";
@@ -19,8 +20,7 @@ export function CategoryBand({ category, index }: { category: Category; index: n
     [category.key],
   );
   const band = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: band, offset: ["start center", "end center"] });
-  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const fill = useSectionProgress(band, 0.5, 0.5);
 
   const items = projects.filter((p) => p.category === category.key);
   const projectCount = items.filter((p) => p.kind !== "industrialVisit").length;

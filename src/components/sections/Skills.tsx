@@ -32,7 +32,7 @@ export function Skills() {
         />
         <Panel
           scan={false}
-          className="mb-6 hidden border-border/70 bg-[color-mix(in_oklab,var(--card)_60%,transparent)] [@media(hover:hover)_and_(pointer:fine)]:backdrop-blur-md transition-colors hover:border-n-3 lg:block"
+          className="mb-6 hidden border-border/70 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] transition-colors hover:border-n-3 lg:block"
           label={<span aria-hidden="true">SKILL NETWORK / 8 LAYERS</span>}
           bodyClassName="grid xl:grid-cols-[minmax(0,1fr)_19rem]"
         >

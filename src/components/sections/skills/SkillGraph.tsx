@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { motion } from "motion/react";
 
 import { skillGroups } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -19,7 +18,7 @@ const R = 5;
 
 function Pulse({ d, fast, delay }: { d: string; fast: boolean; delay: number }) {
   return (
-    <motion.path
+    <path
       d={d}
       pathLength={100}
       fill="none"
@@ -27,9 +26,8 @@ function Pulse({ d, fast, delay }: { d: string; fast: boolean; delay: number }) 
       strokeWidth={1.6}
       strokeLinecap="round"
       strokeDasharray="6 94"
-      initial={{ strokeDashoffset: 0 }}
-      animate={{ strokeDashoffset: -100 }}
-      transition={{ duration: fast ? 1.6 : 4.5, repeat: Infinity, ease: "linear", delay }}
+      // CSS rather than JS, so the browser stops it when the section is off screen.
+      style={{ animation: `signal-run ${fast ? 1.6 : 4.5}s linear ${delay}s infinite` }}
     />
   );
 }

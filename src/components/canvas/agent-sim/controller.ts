@@ -167,6 +167,11 @@ export function createSimController(opts: SimOptions): SimController {
   const frame = (ts: number) => {
     raf = 0;
     if (destroyed || !sim || !renderer) return;
+    // Cap at about 60 updates a second on faster screens.
+    if (last && ts - last < 12) {
+      schedule();
+      return;
+    }
     const dt = Math.min(50, last ? ts - last : 16.7);
     last = ts;
     scene.time = ts;

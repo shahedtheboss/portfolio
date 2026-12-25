@@ -289,6 +289,29 @@
   }
 }
 
+@keyframes signal-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes glyph-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes scan-roll {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(300%);
+  }
+}
+
 @keyframes sheen {
   from {
     transform: translateX(-120%) skewX(-20deg);

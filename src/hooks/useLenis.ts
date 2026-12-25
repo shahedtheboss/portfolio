@@ -27,6 +27,8 @@ export function scrollToTarget(target: Element | string, opts: { immediate?: boo
       offset: NAV_OFFSET,
       duration: 1.4,
       immediate: opts.immediate,
+      // Sections passed on the way can settle to a new height, so aim once more on arrival.
+      onComplete: () => instance?.scrollTo(el, { offset: NAV_OFFSET, duration: 0.25 }),
     });
   } else {
     el.scrollIntoView({ behavior: opts.immediate ? "auto" : "smooth", block: "start" });
@@ -79,7 +81,7 @@ export function useLenis() {
       import("lenis").then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          duration: 1.2,
+          duration: 0.75,
           easing: (t: number) => 1 - Math.pow(1 - t, 4),
         });
         instance = lenis;

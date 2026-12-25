@@ -1,10 +1,10 @@
 import { useRef } from "react";
-import { useScroll } from "motion/react";
 
 import { MaskLines } from "@/components/motion/MaskLines";
 import { SectionHeader } from "@/components/motion/SectionHeader";
 import { useFinePointer } from "@/hooks/useFinePointer";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useSectionProgress } from "@/hooks/useSectionProgress";
 
 import { CameraMonitor } from "./about/CameraMonitor";
 import { FeedStack } from "./about/FeedStack";
@@ -33,7 +33,7 @@ function Lead() {
 /** Desktop: a tall track with a sticky stage; scroll progress drives the camera feeds. */
 function PinnedScene() {
   const track = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
+  const progress = useSectionProgress(track, 0, 1);
   return (
     <div ref={track} className="relative h-[280vh]">
       <div className="sticky top-16 grid h-[calc(100svh-4rem)] grid-cols-12 items-center gap-12">
@@ -41,7 +41,7 @@ function PinnedScene() {
           <Lead />
         </div>
         <div className="col-span-7">
-          <CameraMonitor progress={scrollYProgress} />
+          <CameraMonitor progress={progress} />
         </div>
       </div>
     </div>

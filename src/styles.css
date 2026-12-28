@@ -143,13 +143,19 @@
 
   /* Desktop scale: rem-based sizes (type, spacing, container) grow on large screens. */
   @media (min-width: 1600px) {
-    html { font-size: 106.25%; }
+    html {
+      font-size: 106.25%;
+    }
   }
   @media (min-width: 1880px) {
-    html { font-size: 118.75%; }
+    html {
+      font-size: 118.75%;
+    }
   }
   @media (min-width: 2400px) {
-    html { font-size: 137.5%; }
+    html {
+      font-size: 137.5%;
+    }
   }
 
   html {
@@ -244,6 +250,24 @@
   padding-inline: var(--gutter);
 }
 
+/* A block filled with the accent colour. Whatever sits inside is redrawn in dark ink on it. */
+@utility accent-panel {
+  --panel: var(--primary);
+  background: var(--panel);
+  & > * {
+    --background: var(--panel);
+    --card: var(--panel);
+    --primary: var(--primary-foreground);
+    --secondary: var(--primary-foreground);
+    --foreground: var(--primary-foreground);
+    --n-1: color-mix(in oklab, var(--primary-foreground) 20%, var(--panel));
+    --n-2: color-mix(in oklab, var(--primary-foreground) 45%, var(--panel));
+    --n-3: color-mix(in oklab, var(--primary-foreground) 65%, var(--panel));
+    --n-4: color-mix(in oklab, var(--primary-foreground) 82%, var(--panel));
+    --n-5: var(--primary-foreground);
+  }
+}
+
 /* Blueprint grid with coordinate ticks */
 @utility blueprint-grid {
   background-image:
@@ -289,11 +313,6 @@
   }
 }
 
-@keyframes signal-run {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
 @keyframes glyph-pulse {
   0%,
   100% {
@@ -351,6 +370,59 @@
   *::after {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Story chapters: words light up in turn */
+.story-word {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+.story-word.is-lit {
+  opacity: 1;
+  transition: opacity 500ms linear calc(var(--w) * 28ms);
+}
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.skill-window {
+  animation: window-in 180ms var(--ease-out-expo);
+}
+/* Paragraph lit by scroll position: --lit counts how many words are reached */
+.scroll-word {
+  opacity: clamp(0.16, (var(--lit, 0) - var(--w)) / 4, 1);
+}
+
+/* Scroll-driven entrances. Browsers without view() simply show the section at full width. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .expand-in {
+      animation: expand-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .recede-out {
+      animation: recede-out linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 90%;
+    }
+  }
+}
+@keyframes expand-in {
+  from {
+    clip-path: inset(0 7% 0 7% round 28px 28px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0 0 0 0);
+  }
+}
+@keyframes recede-out {
+  to {
+    transform: scale(0.9);
+    opacity: 0.15;
   }
 }
 

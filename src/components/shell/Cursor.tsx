@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
 import { useRichPointer } from "@/hooks/useFinePointer";
@@ -13,6 +13,11 @@ const LABELS: Partial<Record<Variant, string>> = {
 
 const TARGETS = "[data-cursor], a, button, [role='button'], summary, input, textarea";
 
+const DARK_INK = {
+  "--primary": "var(--primary-foreground)",
+  "--color-primary": "var(--primary-foreground)",
+} as CSSProperties;
+
 /** Reticle + trailing spotlight in one pointer-events:none layer. Fine pointers only. */
 export function Cursor() {
   const active = useRichPointer();
@@ -21,6 +26,8 @@ export function Cursor() {
   const [pressed, setPressed] = useState(false);
   const shownRef = useRef(false);
   const variantRef = useRef<Variant>("default");
+  // Dark over areas filled with the accent colour, where the usual reticle would vanish.
+  const [dark, setDark] = useState(false);
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
@@ -49,6 +56,8 @@ export function Cursor() {
       const next: Variant = t
         ? ((t.getAttribute("data-cursor") as Variant | null) ?? "link")
         : "default";
+      const ground = e.target instanceof Element ? e.target.closest("[data-cursor-ink]") : null;
+      setDark(ground?.getAttribute("data-cursor-ink") === "dark");
       if (next !== variantRef.current) {
         variantRef.current = next;
         setVariant(next);
@@ -80,7 +89,11 @@ export function Cursor() {
   const label = LABELS[variant];
 
   return (
-    <div aria-hidden="true" className="cursor-layer" style={{ opacity: shown ? 1 : 0 }}>
+    <div
+      aria-hidden="true"
+      className="cursor-layer"
+      style={{ opacity: shown ? 1 : 0, ...(dark && DARK_INK) }}
+    >
       <motion.div className="cursor-spotlight" style={{ x: sx, y: sy }} />
       <motion.div className="absolute left-0 top-0" style={{ x, y }}>
         <div

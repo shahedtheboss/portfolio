@@ -39,7 +39,7 @@ function GroupPanel({
         className="h-full border-border/70 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] transition-colors hover:border-n-3"
         bodyClassName="p-5"
       >
-        <h3 className="font-display text-lg font-semibold text-foreground">{group.title}</h3>
+        <h4 className="font-display text-lg font-semibold text-foreground">{group.title}</h4>
         <SkillProof
           skills={group.skills}
           chipClassName={cn(
@@ -52,7 +52,7 @@ function GroupPanel({
   );
 }
 
-/** Full accessible list: every group and every skill. Hover/focus drives the graph. */
+/** Full accessible list: every group and every skill. Hover/focus lights a panel. */
 export function SkillList({
   active,
   onActivate,
@@ -60,7 +60,7 @@ export function SkillList({
 }: {
   active: number;
   onActivate: (i: number) => void;
-  /** Animate every header glyph (small screens, where the graph is hidden). */
+  /** Animate every header glyph (small screens, which have no hover). */
   pulse: boolean;
 }) {
   return (

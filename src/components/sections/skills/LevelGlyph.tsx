@@ -1,7 +1,7 @@
 import type { SkillGroup } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
-import { levelShape } from "./graphLayout";
+import { levelShape } from "./levelShape";
 
 type Level = SkillGroup["level"];
 

@@ -8,10 +8,12 @@ import { RobotLab } from "@/components/lab/RobotLab";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
+import { Finale } from "@/components/sections/Finale";
 import { Hero } from "@/components/sections/Hero";
 import { Journey } from "@/components/sections/Journey";
 import { Projects } from "@/components/sections/Projects";
 import { Research } from "@/components/sections/Research";
+import { Story } from "@/components/sections/Story";
 import { Skills } from "@/components/sections/Skills";
 import { BootLoader } from "@/components/shell/BootLoader";
 import { Cursor } from "@/components/shell/Cursor";
@@ -149,6 +151,7 @@ function Portfolio() {
       <SideRail />
       <main ref={main} className="relative z-10">
         <Hero />
+        <Story />
         <About />
         <Skills />
         <Projects />
@@ -162,6 +165,7 @@ function Portfolio() {
         <Experience />
         <Journey />
         <Contact />
+        <Finale />
       </main>
       <Footer />
     </div>

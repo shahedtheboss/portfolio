@@ -4,7 +4,15 @@ import { cn } from "@/lib/utils";
 
 import { FeedArt, ScanOverlay } from "./FeedArt";
 import { camLabel, feeds } from "./feeds";
-import { RecLight } from "./CameraMonitor";
+
+function RecLight() {
+  return (
+    <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+      <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-destructive" />
+      REC
+    </span>
+  );
+}
 
 function StaticFeed({ index, feed: f }: { index: number; feed: (typeof feeds)[number] }) {
   const { ref, hidden } = useReveal<HTMLDivElement>(0.2);

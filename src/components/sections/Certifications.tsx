@@ -107,7 +107,7 @@ export function Certifications() {
     <section
       id="certifications"
       aria-labelledby="certifications-title"
-      className="relative scroll-mt-20 overflow-x-clip border-t border-border bg-surface py-24 md:py-32"
+      className="expand-in relative scroll-mt-20 overflow-x-clip border-t border-border bg-surface py-24 md:py-32"
     >
       <div className="container-x">
         <SectionHeader

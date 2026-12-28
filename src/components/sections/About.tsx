@@ -1,16 +1,13 @@
-import { useRef } from "react";
-
-import { MaskLines } from "@/components/motion/MaskLines";
+import { ScrollWords } from "@/components/motion/ScrollWords";
 import { SectionHeader } from "@/components/motion/SectionHeader";
-import { useFinePointer } from "@/hooks/useFinePointer";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useSectionProgress } from "@/hooks/useSectionProgress";
 
-import { CameraMonitor } from "./about/CameraMonitor";
+import { cn } from "@/lib/utils";
+
 import { FeedStack } from "./about/FeedStack";
 import { ThemeCards } from "./about/ThemeCards";
 import { intro } from "./about/feeds";
-import { useMediaQuery } from "./about/useMediaQuery";
+import { ABOUT_OVERLAP } from "./Story";
+import { useWideStory } from "./story/useWideStory";
 
 function Lead() {
   return (
@@ -22,29 +19,11 @@ function Lead() {
         title="How I Think & What Drives Me"
         className="mb-8 md:mb-10"
       />
-      <MaskLines
+      <ScrollWords
         text={intro}
         className="text-[length:var(--text-step-1)] leading-snug text-foreground"
       />
     </>
-  );
-}
-
-/** Desktop: a tall track with a sticky stage; scroll progress drives the camera feeds. */
-function PinnedScene() {
-  const track = useRef<HTMLDivElement>(null);
-  const progress = useSectionProgress(track, 0, 1);
-  return (
-    <div ref={track} className="relative h-[280vh]">
-      <div className="sticky top-16 grid h-[calc(100svh-4rem)] grid-cols-12 items-center gap-12">
-        <div className="col-span-5">
-          <Lead />
-        </div>
-        <div className="col-span-7">
-          <CameraMonitor progress={progress} />
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -61,20 +40,26 @@ function StackedScene() {
   );
 }
 
+/** On wide screens the story above ends as this section's heading and cards; see `Story`. */
 export function About() {
-  const wide = useMediaQuery("(min-width: 1024px) and (min-height: 680px)");
-  const fine = useFinePointer();
-  const reduced = usePrefersReducedMotion();
-  const pinned = wide && fine && !reduced;
+  const wide = useWideStory();
   return (
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative scroll-mt-20 border-t border-border bg-surface py-24 md:py-32"
+      style={wide ? { marginTop: `calc(-1 * ${ABOUT_OVERLAP})`, paddingTop: ABOUT_OVERLAP } : {}}
+      className={cn(
+        "relative scroll-mt-20",
+        wide
+          ? "pointer-events-none pb-24 md:pb-32"
+          : "expand-in border-t border-border bg-surface py-24 md:py-32",
+      )}
     >
       <div className="container-x">
-        {pinned ? <PinnedScene /> : <StackedScene />}
-        <ThemeCards />
+        {!wide && <StackedScene />}
+        <div className="pointer-events-auto">
+          <ThemeCards />
+        </div>
       </div>
     </section>
   );

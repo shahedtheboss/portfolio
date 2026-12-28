@@ -1,53 +1,40 @@
 import { useState } from "react";
 
-import { Panel } from "@/components/motion/Panel";
-import { SectionHeader } from "@/components/motion/SectionHeader";
+import { Decode } from "@/components/motion/Decode";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 import { useMediaQuery } from "./about/useMediaQuery";
-import { SkillsBackdrop } from "./skills/SkillsBackdrop";
-import { SkillGraph } from "./skills/SkillGraph";
 import { SkillList } from "./skills/SkillList";
-import { SkillReadout } from "./skills/SkillReadout";
-
-const READOUT_ID = "skills-readout";
+import { SkillOrbit } from "./skills/SkillOrbit";
+import { SkillsBackdrop } from "./skills/SkillsBackdrop";
 
 export function Skills() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const desktop = useMediaQuery("(min-width: 1024px)");
+  const hover = useMediaQuery("(hover: hover) and (pointer: fine)");
   const reduced = usePrefersReducedMotion();
   return (
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="relative isolate scroll-mt-20 overflow-clip border-t border-border py-16 md:py-32"
+      className="relative isolate scroll-mt-20 overflow-clip border-t border-border py-16 md:py-24"
     >
       <SkillsBackdrop />
       <div className="container-x">
-        <SectionHeader
-          index="03"
-          id="skills-title"
-          eyebrow="TECHNICAL SKILLS"
-          title="Tools of the trade, honestly labeled"
-        />
-        <Panel
-          scan={false}
-          className="mb-6 hidden border-border/70 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] transition-colors hover:border-n-3 lg:block"
-          label={<span aria-hidden="true">SKILL NETWORK / 8 LAYERS</span>}
-          bodyClassName="grid xl:grid-cols-[minmax(0,1fr)_19rem]"
-        >
-          <div className="p-5">
-            <SkillGraph
-              active={active}
-              onActivate={setActive}
-              animate={desktop && !reduced}
-              controls={READOUT_ID}
-            />
-          </div>
-          <div className="border-t border-border xl:border-l xl:border-t-0">
-            <SkillReadout active={active} id={READOUT_ID} />
-          </div>
-        </Panel>
+        <SkillOrbit>
+          <h2
+            id="skills-title"
+            className="display-type text-[clamp(1.4rem,0.7rem+1.9vw,2.5rem)] [text-wrap:balance] text-foreground"
+          >
+            <Decode text="Tools of the trade, honestly labeled" />
+          </h2>
+          <p className="mt-3 text-[length:var(--text-step-0)] text-muted-foreground">
+            {hover ? "Hover over" : "Tap"} one to see where I've used it.
+          </p>
+        </SkillOrbit>
+        <h3 className="display-type mb-8 mt-16 text-[length:var(--text-step-2)] text-foreground md:mt-24">
+          Everything, by field
+        </h3>
         <SkillList active={active} onActivate={setActive} pulse={!desktop && !reduced} />
       </div>
     </section>

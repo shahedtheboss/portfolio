@@ -22,7 +22,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative scroll-mt-20 border-t border-border bg-surface py-24 md:py-32"
+      className="expand-in relative scroll-mt-20 border-t border-border bg-surface py-24 md:py-32"
     >
       <div className="container-x">
         <SectionHeader

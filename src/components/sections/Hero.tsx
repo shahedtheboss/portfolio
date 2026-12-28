@@ -16,6 +16,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { Panel } from "@/components/motion/Panel";
 import { StatusLight } from "@/components/motion/StatusLight";
 import { SimHud } from "@/components/canvas/agent-sim/SimHud";
+import { SimThrough } from "@/components/canvas/agent-sim/SimThrough";
 import { RobotNet } from "@/components/canvas/agent-sim/RobotNet";
 import type { AgentSimProps } from "@/components/canvas/agent-sim/AgentSim";
 import { useBootDone } from "@/components/shell/BootLoader";
@@ -88,7 +89,7 @@ export function Hero() {
       ref={sectionRef}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative isolate min-h-[100svh] scroll-mt-20 overflow-hidden"
+      className="relative isolate min-h-[100svh] scroll-mt-20 overflow-clip"
     >
       <div data-sim-mount aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="blueprint-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
@@ -99,7 +100,7 @@ export function Hero() {
 
       <SimHud hudRef={hudRef} interactive={fine} />
 
-      <div className="container-x relative pb-24 pt-28 sm:pb-44 md:pt-36">
+      <div className="recede-out container-x relative pb-24 pt-28 sm:pb-44 md:pt-36">
         <div className="grid gap-x-6 gap-y-10 md:grid-cols-12 md:grid-rows-[auto_auto_1fr] xl:grid-rows-[auto_1fr]">
           <div className="order-1 md:col-span-7 md:row-start-1 lg:col-span-8">
             <p
@@ -192,9 +193,13 @@ export function Hero() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none mx-auto aspect-[510/285] order-4 w-full max-w-sm md:col-span-7 md:col-start-1 md:row-start-3 md:mx-0 md:max-w-md lg:col-span-8 xl:col-span-4 xl:col-start-5 xl:row-start-2 xl:max-w-none xl:self-center"
+            data-cursor-ink="dark"
+            className="accent-panel relative mx-auto grid overflow-hidden aspect-[4/3] order-4 w-full max-w-sm place-items-center rounded-3xl p-5 sm:p-7 md:col-span-7 md:col-start-1 md:row-start-3 md:mx-0 md:max-w-md lg:col-span-8 xl:col-span-4 xl:col-start-5 xl:row-start-2 xl:max-w-none xl:self-start"
           >
-            <RobotNet />
+            <SimThrough className="absolute inset-0 h-full w-full text-primary opacity-25" />
+            <div className="relative aspect-[510/285] w-full">
+              <RobotNet />
+            </div>
           </div>
 
           <div
